@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قاب | مرجع مستقل و تخصصی سینما</title>
+  <meta name="description" content="قاب؛ مرجع مستقل و تخصصی سینمای جهان، آرشیو کامل فیلم ها، امتیاز IMDb، اطلاعات عوامل، کارگردانان و فهرست فیلم های برتر." />
+
+  <!-- فونت فارسی وزیرمتن و فونت لاتین اینتر -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- پیکربندی ایمن Tailwind CSS -->
+  <script>
+    var tailwindConfigured = false;
+    function configureTailwind() {
+      if (tailwindConfigured || typeof window.tailwind === 'undefined') return;
+      try {
+        window.tailwind.config = {
+          theme: {
+            extend: {
+              fontFamily: {
+                sans: ['Vazirmatn', 'system-ui', '-apple-system', 'sans-serif'],
+                latin: ['Inter', 'system-ui', 'sans-serif'],
+              },
+              colors: {
+                cinema: '#090A0D',
+                panel: '#12141A',
+                card: '#171A22',
+                borderline: '#232834',
+                ivory: '#F5F6F8',
+                silver: '#9CA3AF',
+                imdb: '#F5C518',
+                crimson: '#E50914',
+              },
+            },
+          },
+        };
+        tailwindConfigured = true;
+      } catch (err) {
+        console.warn('Tailwind config error:', err);
+      }
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com" onload="configureTailwind()"></script>
+  <script>
+    configureTailwind();
+  </script>
+
+  <style>
+    :root {
+      --bg-main: #090A0D;
+      --bg-panel: #12141A;
+      --bg-card: #171A22;
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --gold: #F5C518;
+      --crimson: #E50914;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-main);
+      color: #F5F6F8;
+    }
+
+    body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-main);
+      color: #F5F6F8;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-latin {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* انیمیشن ورود نرم صفحات */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .page-animate {
+      animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* افکت سینمایی کارت های فیلم */
+    .movie-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .movie-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(245, 197, 24, 0.38);
+      box-shadow: 0 18px 38px -14px rgba(0, 0, 0, 0.75);
+    }
+    .movie-card:hover .poster-img {
+      transform: scale(1.06);
+    }
+    .movie-card:hover .card-hover-bar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .movie-card:hover .movie-title {
+      color: #F5C518;
+    }
+
+    .poster-img {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-hover-bar {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* گرادیان سینمایی هیرو برای خوانایی کامل متن فارسی در راست */
+    .hero-scrim-rtl {
+      background:
+        linear-gradient(270deg, rgba(9, 10, 13, 0.96) 0%, rgba(9, 10, 13, 0.82) 38%, rgba(9, 10, 13, 0.35) 72%, rgba(9, 10, 13, 0.55) 100%),
+        linear-gradient(0deg, #090A0D 0%, rgba(9, 10, 13, 0.4) 24%, rgba(9, 10, 13, 0) 55%);
+    }
+
+    /* گرادیان صفحه اختصاصی فیلم */
+    .detail-scrim {
+      background:
+        linear-gradient(0deg, #090A0D 4%, rgba(9, 10, 13, 0.84) 48%, rgba(9, 10, 13, 0.45) 100%),
+        linear-gradient(270deg, rgba(9, 10, 13, 0.85) 0%, rgba(9, 10, 13, 0.2) 70%);
+    }
+
+    /* نوار پیشرفت اسلایدر هیرو */
+    @keyframes progressFill {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .hero-progress-active {
+      animation: progressFill 7s linear forwards;
+    }
+
+    /* اسکرول بار تیره و تمیز */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090A0D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #282D3B;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3D4559;
+    }
+
+    /* پنهان کردن اسکرول بار افقی در تب ها */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-cinema text-ivory selection:bg-imdb/25 selection:text-imdb">
+
+  <!-- ==================== هدر چسبان و مدرن ==================== -->
+  <header class="sticky top-0 z-40 bg-cinema/90 backdrop-blur-xl border-b border-white/[0.08]">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-3 sm:gap-5">
+
+      <!-- برند و منوی اصلی -->
+      <div class="flex items-center gap-5 lg:gap-9 shrink-0">
+        <a href="#home" onclick="navigate('home'); return false;" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-imdb to-amber-500 text-cinema flex items-center justify-center shadow-lg shadow-imdb/15 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="2.5" y="4" width="19" height="16" rx="2.5" />
+              <line x1="7" y1="4" x2="7" y2="20" />
+              <line x1="17" y1="4" x2="17" y2="20" />
+              <polygon points="10.5,9.5 14.8,12 10.5,14.5" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="text-lg sm:text-xl font-black tracking-tight text-ivory">قاب</span>
+            <span class="text-[10px] text-silver mt-1 hidden sm:block">مرجع تخصصی سینما</span>
+          </div>
+        </a>
+
+        <!-- منوی دسکتاپ -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="منوی اصلی">
+          <a href="#home" data-nav="home" onclick="navigate('home'); return false;" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silver hover:text-ivory hover:bg-white/[0.05] transition-colors">خانه</a>
+          <a href="#archive" data-nav="archive" onclick="navigate('archive'); return false;" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silver hover:text-ivory hover:bg-white/[0.05] transition-colors">آرشیو فیلم ها</a>
+          <a href="#directors" data-nav="directors" onclick="navigate('directors'); return false;" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silver hover:text-ivory hover:bg-white/[0.05] transition-colors">کارگردانان</a>
+          <a href="#genres" data-nav="genres" onclick="navigate('genres'); return false;" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silver hover:text-ivory hover:bg-white/[0.05] transition-colors">ژانرها</a>
+          <a href="#top" data-nav="top" onclick="navigate('top'); return false;" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silver hover:text-ivory hover:bg-white/[0.05] transition-colors">برترین ها</a>
+        </nav>
+      </div>
+
+      <!-- جستجوی سریع، لیست تماشا و دکمه منوی موبایل -->
+      <div class="flex items-center gap-2.5 sm:gap-3 flex-1 lg:flex-initial justify-end">
+
+        <!-- کادر جستجوی لحظه ای با نتایج زنده -->
+        <div class="relative w-full max-w-[240px] sm:max-w-[310px]" id="headerSearchBox">
+          <input
+            id="headerSearchInput"
+            type="text"
+            autocomplete="off"
+            placeholder="جستجوی فیلم، کارگردان یا بازیگر..."
+            class="w-full bg-panel border border-white/[0.1] rounded-xl py-2 pr-9 pl-3 text-xs sm:text-sm text-ivory placeholder:text-silver/70 focus:outline-none focus:border-imdb/70 focus:bg-card transition-colors"
+          />
+          <svg class="w-4 h-4 text-silver absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+          </svg>
+          <!-- پنجره کشویی نتایج زنده -->
+          <div id="headerSearchDropdown" class="hidden absolute top-full right-0 left-0 mt-2 bg-card border border-white/[0.12] rounded-xl shadow-2xl overflow-hidden z-50"></div>
+        </div>
+
+        <!-- دکمه لیست تماشا (Watchlist) -->
+        <button
+          type="button"
+          onclick="toggleWatchlistDrawer(true)"
+          class="relative inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-panel border border-white/[0.1] text-ivory hover:border-imdb/60 hover:text-imdb transition-colors shrink-0"
+          aria-label="لیست تماشا"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+          </svg>
+          <span class="hidden sm:inline text-xs font-semibold">لیست تماشا</span>
+          <span id="watchlistBadge" class="font-latin text-[11px] font-bold bg-imdb text-cinema px-1.5 py-0.5 rounded-md min-w-[20px] text-center leading-none">0</span>
+        </button>
+
+        <!-- دکمه منوی موبایل -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="منو"
+          class="lg:hidden p-2 rounded-xl bg-panel border border-white/[0.1] text-ivory hover:border-imdb/60 transition-colors shrink-0"
+        >
+          <svg id="iconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="iconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- منوی کشویی موبایل -->
+    <div id="mobileDrawer" class="hidden lg:hidden bg-panel border-t border-white/[0.08] px-4 py-4 space-y-1.5">
+      <a href="#home" data-nav="home" onclick="navigate('home'); return false;" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-silver hover:bg-card hover:text-ivory">خانه</a>
+      <a href="#archive" data-nav="archive" onclick="navigate('archive'); return false;" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-silver hover:bg-card hover:text-ivory">آرشیو فیلم ها</a>
+      <a href="#directors" data-nav="directors" onclick="navigate('directors'); return false;" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-silver hover:bg-card hover:text-ivory">کارگردانان</a>
+      <a href="#genres" data-nav="genres" onclick="navigate('genres'); return false;" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-silver hover:bg-card hover:text-ivory">ژانرها</a>
+      <a href="#top" data-nav="top" onclick="navigate('top'); return false;" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-silver hover:bg-card hover:text-ivory">برترین ها</a>
+    </div>
+  </header>
+
+  <!-- ==================== بخش اصلی داینامیک ==================== -->
+  <main id="appRoot" class="flex-1 w-full"></main>
+
+  <!-- ==================== فوتر سینمایی ==================== -->
+  <footer class="bg-panel border-t border-white/[0.08] mt-16">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/[0.08]">
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-imdb to-amber-500 text-cinema flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <rect x="2.5" y="4" width="19" height="16" rx="2.5" />
+                <polygon points="10.5,9.5 14.8,12 10.5,14.5" fill="currentColor" stroke="none" />
+              </svg>
+            </div>
+            <span class="text-lg font-black text-ivory">قاب | مرجع مستقل سینما</span>
+          </div>
+          <p class="text-xs sm:text-sm text-silver leading-relaxed max-w-md">
+            پایگاه تخصصی و مستقل سینمای جهان با دسترسی منظم و سریع به شناسنامه کامل فیلم ها، امتیازهای IMDb، اطلاعات عوامل و سازندگان، صفحه اختصاصی کارگردانان و فهرست آثار برتر.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <h3 class="text-xs font-bold text-ivory tracking-wide">بخش های اصلی</h3>
+          <div class="grid grid-cols-2 gap-2.5 text-xs sm:text-sm text-silver">
+            <a href="#home" onclick="navigate('home'); return false;" class="hover:text-imdb transition-colors">صفحه اصلی</a>
+            <a href="#archive" onclick="navigate('archive'); return false;" class="hover:text-imdb transition-colors">آرشیو فیلم ها</a>
+            <a href="#directors" onclick="navigate('directors'); return false;" class="hover:text-imdb transition-colors">کارگردانان</a>
+            <a href="#genres" onclick="navigate('genres'); return false;" class="hover:text-imdb transition-colors">دسته بندی ژانرها</a>
+            <a href="#top" onclick="navigate('top'); return false;" class="hover:text-imdb transition-colors">فیلم های برتر</a>
+            <button type="button" onclick="toggleWatchlistDrawer(true)" class="text-right hover:text-imdb transition-colors">لیست تماشای من</button>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <h3 class="text-xs font-bold text-ivory tracking-wide">ژانرهای پرطرفدار</h3>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="navigate('archive', null, { genre: 'ابرقهرمانی' })" class="px-3 py-1 rounded-lg bg-card border border-white/[0.08] text-xs text-silver hover:text-imdb hover:border-imdb/50 transition-colors">ابرقهرمانی</button>
+            <button type="button" onclick="navigate('archive', null, { genre: 'علمی تخیلی' })" class="px-3 py-1 rounded-lg bg-card border border-white/[0.08] text-xs text-silver hover:text-imdb hover:border-imdb/50 transition-colors">علمی تخیلی</button>
+            <button type="button" onclick="navigate('archive', null, { genre: 'اکشن' })" class="px-3 py-1 rounded-lg bg-card border border-white/[0.08] text-xs text-silver hover:text-imdb hover:border-imdb/50 transition-colors">اکشن</button>
+            <button type="button" onclick="navigate('archive', null, { genre: 'جنایی' })" class="px-3 py-1 rounded-lg bg-card border border-white/[0.08] text-xs text-silver hover:text-imdb hover:border-imdb/50 transition-colors">جنایی</button>
+            <button type="button" onclick="navigate('archive', null, { genre: 'درام' })" class="px-3 py-1 rounded-lg bg-card border border-white/[0.08] text-xs text-silver hover:text-imdb hover:border-imdb/50 transition-colors">درام</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-silver">
+        <span>© ۱۴۰۵ قاب — مرجع مستقل و تخصصی سینما. قابل توسعه و مدیریت کامل با وردپرس و المنتور.</span>
+        <span class="font-latin text-[11px] uppercase tracking-widest text-silver/60">GHAB CINEMA DATABASE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== پنل کشویی لیست تماشا (Watchlist Drawer) ==================== -->
+  <div id="watchlistOverlay" onclick="toggleWatchlistDrawer(false)" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm transition-opacity"></div>
+  <aside id="watchlistDrawer" class="fixed top-0 bottom-0 left-0 z-50 w-full max-w-md bg-panel border-r border-white/[0.1] transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-white/[0.08] flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-imdb/15 text-imdb flex items-center justify-center">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>
+        </span>
+        <div>
+          <h2 class="text-base font-bold text-ivory">لیست تماشای من</h2>
+          <p class="text-[11px] text-silver">فیلم هایی که برای تماشا ذخیره کرده اید</p>
+        </div>
+      </div>
+      <button type="button" onclick="toggleWatchlistDrawer(false)" class="p-2 rounded-lg text-silver hover:text-ivory hover:bg-card transition-colors" aria-label="بستن">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="watchlistItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+  </aside>
+
+  <!-- ==================== نوتیفیکیشن شناور (Toast) ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-card border border-imdb/40 text-ivory px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+    <span class="w-2 h-2 rounded-full bg-imdb shrink-0"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- ==================== دیتابیس و منطق برنامه ==================== -->
+  <script>
+    /* ==========================================================================
+       ۱. دیتابیس کامل کارگردانان (۷ کارگردان شاخص هالیوود و جهان)
+       ========================================================================== */
+    const DIRECTORS = [
+      {
+        id: 'christopher-nolan',
+        nameFa: 'کریستوفر نولان',
+        nameEn: 'Christopher Nolan',
+        initials: 'CN',
+        nationality: 'بریتانیا / آمریکا',
+        era: '۱۹۹۸ تا اکنون',
+        accentFrom: '#1E3A5F',
+        accentTo: '#0F172A',
+        awards: 'برنده ۲ جایزه اسکار (بهترین فیلم و کارگردانی برای اوپنهایمر) و ۸ نامزدی اسکار',
+        bio: 'کریستوفر نولان یکی از تحسین شده ترین فیلمسازان قرن بیست و یکم است که با روایت های غیرخطی، پرداختن به مفهوم زمان و حافظه، فیلمبرداری روی نگاتیو آیمکس و تلفیق سینمای مولف با بلاک باسترهای عظیم، استانداردهای سینمای مدرن هالیوود را دگرگون کرده است.'
+      },
+      {
+        id: 'denis-villeneuve',
+        nameFa: 'دنی ویلنوو',
+        nameEn: 'Denis Villeneuve',
+        initials: 'DV',
+        nationality: 'کانادا',
+        era: '۱۹۹۸ تا اکنون',
+        accentFrom: '#7C3F19',
+        accentTo: '#1C1410',
+        awards: 'نامزد ۴ جایزه اسکار و برنده جوایز متعدد بفتا و جشنواره ونیز',
+        bio: 'دنی ویلنوو، کارگردان و فیلمنامه نویس کانادایی، استاد خلق جهان های بصری باشکوه، اتمسفر سنگین و علمی تخیلی فلسفی است. او با آثاری مانند تلماسه و بلید رانر ۲۰۴۹ نشان داد می توان مقیاس حماسی سینما را با ظرافت هنری ترکیب کرد.'
+      },
+      {
+        id: 'russo-brothers',
+        nameFa: 'برادران روسو',
+        nameEn: 'Anthony & Joe Russo',
+        initials: 'RB',
+        nationality: 'ایالات متحده',
+        era: '۱۹۹۷ تا اکنون',
+        accentFrom: '#581C87',
+        accentTo: '#161124',
+        awards: 'کارگردانان پرفروش ترین حماسه های تاریخ دنیای سینمایی مارول (MCU)',
+        bio: 'آنتونی و جو روسو با کارگردانی چهار فیلم کلیدی دنیای سینمایی مارول از جمله جنگ ابدیت و پایان بازی، موفق شدند ده ها شخصیت ابرقهرمانی را در روایتی پرهیجان، احساسی و هماهنگ گرد هم بیاورند و رکوردهای گیشه جهانی را جابه جا کنند.'
+      },
+      {
+        id: 'james-gunn',
+        nameFa: 'جیمز گان',
+        nameEn: 'James Gunn',
+        initials: 'JG',
+        nationality: 'ایالات متحده',
+        era: '۲۰۰۰ تا اکنون',
+        accentFrom: '#9D174D',
+        accentTo: '#1E1120',
+        awards: 'خالق سه گانه محبوب نگهبانان کهکشان در دنیای مارول و رئیس استودیو دی سی',
+        bio: 'جیمز گان با ترکیب طنز هوشمندانه، موسیقی متن نوستالژیک، شخصیت پردازی عمیق و جلوه های بصری رنگارنگ، جان تازه ای به سینمای ابرقهرمانی و علمی تخیلی بخشید و نگهبانان کهکشان را به یکی از محبوب ترین مجموعه های مارول تبدیل کرد.'
+      },
+      {
+        id: 'matt-reeves',
+        nameFa: 'مت ریوز',
+        nameEn: 'Matt Reeves',
+        initials: 'MR',
+        nationality: 'ایالات متحده',
+        era: '۱۹۹۶ تا اکنون',
+        accentFrom: '#7F1D1D',
+        accentTo: '#160E10',
+        awards: 'کارگردان تحسین شده فیلم بتمن و سه گانه سیاره میمون ها',
+        bio: 'مت ریوز به خاطر فضای نوآر، کارگردانی دقیق شخصیت محور و نورپردازی های تماشایی شناخته می شود. نگاه کارآگاهی و تاریک او به شخصیت بتمن، یکی از متفاوت ترین و تحسین شده ترین فیلم های کمیک بوکی سال های اخیر را رقم زد.'
+      },
+      {
+        id: 'bong-joon-ho',
+        nameFa: 'بونگ جون هو',
+        nameEn: 'Bong Joon-ho',
+        initials: 'BJ',
+        nationality: 'کره جنوبی',
+        era: '۲۰۰۰ تا اکنون',
+        accentFrom: '#14532D',
+        accentTo: '#0E1712',
+        awards: 'برنده ۴ جایزه اسکار (بهترین فیلم و کارگردانی) و نخل طلای جشنواره کن',
+        bio: 'بونگ جون هو فیلمساز برجسته سینمای کره جنوبی است که با شکستن مرز ژانرها، نقد تیزبینانه شکاف طبقاتی و میزانسن های بی نقص، نخستین فیلم غیرانگلیسی زبان برنده اسکار بهترین فیلم تاریخ سینما را خلق کرد.'
+      },
+      {
+        id: 'todd-phillips',
+        nameFa: 'تاد فیلیپس',
+        nameEn: 'Todd Phillips',
+        initials: 'TP',
+        nationality: 'ایالات متحده',
+        era: '۱۹۹۸ تا اکنون',
+        accentFrom: '#854D0E',
+        accentTo: '#1B150E',
+        awards: 'برنده شیر طلایی جشنواره فیلم ونیز و نامزد ۳ جایزه اسکار برای جوکر',
+        bio: 'تاد فیلیپس با چرخشی جسورانه از سینمای کمدی به درام روانشناختی، فیلم جوکر را با الهام از سینمای کلاسیک دهه هفتاد ساخت که هم در جشنواره ونیز درخشید و هم بیش از یک میلیارد دلار در گیشه جهانی فروخت.'
+      }
+    ];
+
+    /* ==========================================================================
+       ۲. دیتابیس ۱۳ فیلم مطرح هالیوود، مارول و سینمای جهان (با پوستر و بک دراپ رسمی)
+       ========================================================================== */
+    const MOVIES = [
+      {
+        id: 'dune',
+        titleFa: 'تلماسه',
+        titleEn: 'Dune',
+        year: 2021,
+        imdb: 8.0,
+        metascore: 74,
+        votes: '915K',
+        duration: '۱۵۵ دقیقه',
+        country: 'ایالات متحده / کانادا',
+        language: 'انگلیسی',
+        ageRating: 'PG-13',
+        genres: ['علمی تخیلی', 'حماسی', 'درام'],
+        collection: 'علمی تخیلی',
+        directorId: 'denis-villeneuve',
+        featured: true,
+        poster: 'https://image.tmdb.org/t/p/w500/d5NXSklXo0qyIYkgV94XAgMIckC.jpg',
+        backdrop: 'https://image.tmdb.org/t/p/w1280/xOMo8BRK7PfcJv9JCnx7s5hj0PX.jpg',
+        fallbackBg: 'linear-gradient(135deg, #5C3216 0%, #1C130E 100%)',
+        awards: 'برنده ۶ جایزه اسکار از جمله بهترین فیلمبرداری، موسیقی متن و جلوه های بصری',
+        synopsis: 'پل اتریدیز، جوانی بااستعداد و وارث خاندان نجیب اتریدیز، باید به خطرناک ترین سیاره کیهان یعنی آراکیس سفر کند تا آینده خانواده و مردمش را تضمین نماید؛ سیاره ای بیابانی که تنها منبع ارزشمندترین ماده کهکشان است و جنگ قدرت امپراتوری بر سر آن شعله ور می شود.',
+        trivia: 'هانس زیمر برای ساخت موسیقی متن تلماسه، سازهای کاملا جدیدی ابداع کرد تا صدایی فرازمینی و متفاوت با موسیقی معمول هالیوود خلق کند.',
+        writer: 'جان اسپایتس، دنی ویلنوو، اریک راث',
+        cinematography: 'گریگ فریزر',
+        music: 'هانس زیمر',
+        editor: 'جو واکر',
+        cast: [
+          { actor: 'تیموتی شالامه', role: 'پل اتریدیز' },
+          { actor: 'ربکا فرگوسن', role: 'لیدی جسیکا' },
+          { actor: 'زندایا', role: 'چانی' },
+          { actor: 'اسکار آیزاک', role: 'دوک لتو اتریدیز' }
+        ]
+      },
+      {
+        id: 'avengers-endgame',
+        titleFa: 'انتقام جویان: پایان بازی',
+        titleEn: 'Avengers: Endgame',
+        year: 2019,
+        imdb: 8.4,
+        metascore: 78,
+        votes: '1.3M',
+        duration: '۱۸۱ دقیقه',
+        country: 'ایالات متحده',
+        language: 'انگلیسی',
+        ageRating: 'PG-13',
+        genres: ['ابرقهرمانی', 'اکشن', 'علمی تخیلی'],
+        collection: 'مارول',
+        directorId: 'russo-brothers',
+        featured: true,
+        poster: 'https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg',
+        backdrop: 'https://image.tmdb.org/t/p/w1280/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg',
+        fallbackBg: 'linear-gradient(135deg, #3B1D60 0%, #110E1F 100%)',
+        awards: 'نامزد جایزه اسکار جلوه های بصری و یکی از پرفروش ترین فیلم های تاریخ سینما',
+        synopsis: 'پس از رویدادهای ویرانگر جنگ ابدیت و نابودی نیمی از موجودات زنده کیهان توسط تانوس، بازماندگان گروه انتقام جویان برای آخرین بار متحد می شوند تا با سفری پرخطر در زمان، سنگ های ابدیت را بازیابی کرده و توازن را به جهان بازگردانند.',
+        trivia: 'سکانس نبرد نهایی فیلم بیش از دو هزار نما با جلوه های ویژه پیچیده داشت و تقریبا تمام قهرمانان ده سال اول دنیای مارول را در یک قاب گرد هم آورد.',
+        writer: 'کریستوفر مارکوس، استیون مک فیلی',
+        cinematography: 'ترنت اوپالاک',
+        music: 'آلن سیلوستری',
+        editor: 'جفری فورد، متیو اشمیت',
+        cast: [
+          { actor: 'رابرت داونی جونیور', role: 'تونی استارک / مرد آهنی' },
+          { actor: 'کریس ایوانز', role: 'استیو راجرز / کاپیتان آمریکا' },
+          { actor: 'اسکارلت جوهانسون', role: 'ناتاشا رومانوف' },
+          { actor: 'کریس همسورث', role: 'ثور' }
+        ]
+      },
+      {
+        id: 'interstellar',
+        titleFa: 'میان ستاره ای',
+        titleEn: 'Interstellar',
+        year: 2014,
+        imdb: 8.7,
+        metascore: 74,
+        votes: '2.2M',
+        duration: '۱۶۹ دقیقه',
+        country: 'ایالات متحده / بریتانیا',
+        language: 'انگلیسی',
+        ageRating: 'PG-13',
+        genres: ['علمی تخیلی', 'درام', 'حماسی'],
+        collection: 'علمی تخیلی',
+        directorId: 'christopher-nolan',
+        featured: true,
+        poster: 'https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg',
+        backdrop: 'https://image.tmdb.org/t/p/w1280/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg',
+        fallbackBg: 'linear-gradient(135deg, #1E3A5F 0%, #0C121D 100%)',
+        awards: 'برنده جایزه اسکار بهترین جلوه های بصری و نامزد ۵ جایزه اسکار',
+        synopsis: 'در آینده ای که بحران زیست محیطی بقای انسان روی زمین را تهدید می کند، خلبان سابق ناسا به نام کوپر به همراه تیمی از پژوهشگران از طریق یک کرم چاله تازه کشف شده راهی کهکشانی دوردست می شود تا سیاره ای قابل سکونت برای نجات بشریت بیابد.',
+        trivia: 'مدل سازی سیاه چاله گارگانتوا در این فیلم با همکاری کیپ تورن، فیزیکدان برنده نوبل، انجام شد و حتی به انتشار دو مقاله علمی واقعی منجر گردید.',
+        writer: 'جاناتان نولان، کریستوفر نولان',
+        cinematography: 'هویته ون هویتما',
+        music: 'هانس زیمر',
+        editor: 'لی اسمیت',
+        cast: [
+          { actor: 'متیو مک کانهی', role: 'کوپر' },
+          { actor: 'ان هتوی', role: 'دکتر آملیا برند' },
+          { actor: 'جسیکا چستین', role: 'مورف' },
+          { actor: 'مایکل کین', role: 'پروفسور برند' }
+        ]
+      },
+      {
+        id: 'oppenheimer',
+        titleFa: 'اوپنهایمر',
+        titleEn: 'Oppenheimer',
+        year: 2023,
+        imdb: 8.3,
+        metascore: 90,
+        votes: '840K',
+        duration: '۱۸۰ دقیقه',
+        country: 'ایالات متحده / بریتانیا',
+        language: 'انگلیسی',
+        ageRating: 'R',
+        genres: ['درام', 'تاریخی', 'تریلر'],
+        collection: 'درام',
+        directorId: 'christopher-nolan',
+        featured: true,
+        poster: 'https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg',
+        backdrop: 'https://image.tmdb.org/t/p/w1280/fm6KqXpk3M2HVveHwCrBSSBaO0V.jpg',
+        fallbackBg: 'linear-gradient(135deg, #8F3416 0%, #180E0C 100%)',
+        awards: 'برنده ۷ جایزه اسکار از جمله بهترین فیلم، بهترین کارگردانی و بهترین بازیگر نقش اول مرد',
+        synopsis: 'روایت پرفراز و نشیب زندگی جی. رابرت اوپنهایمر، فیزیکدان نظری آمریکایی که هدایت پروژه منهتن در جنگ جهانی دوم را بر عهده گرفت. فیلم مسابقه نفس گیر علمی ساخت بمب اتمی را در کنار چالش های اخلاقی و دادگاه امنیتی سرنوشت ساز او به تصویر می کشد.',
+        trivia: 'کریستوفر نولان برای اولین بار فیلمنامه اوپنهایمر را به صورت اول شخص نوشت و تمام سکانس های انفجار ترینیتی را بدون استفاده از CGI ساخت.',
+        writer: 'کریستوفر نولان',
+        cinematography: 'هویته ون هویتما',
+        music: 'لودویگ گورانسون',
+        editor: 'جنیفر لیم',
+        cast: [
+          { actor: 'کیلین مورفی', role: 'جی. رابرت اوپنهایمر' },
+          { actor: 'رابرت داونی جونیور', role: 'لوئیس اشتراوس' },
+          { actor: 'امیلی بلانت', role: 'کیتی اوپنهایمر' },
+          { actor: 'مت دیمون', role: 'ژنرال لزلی گرووز' }
+        ]
+      },
+      {
+        id: 'the-dark-knight',
+        titleFa: 'شوالیه تاریکی',
+        titleEn: 'The Dark Knight',
+        year: 2008,
+        imdb: 9.0,
+        metascore: 84,
+        votes: '2.9M',
+        duration: '۱۵۲ دقیقه',
+        country: 'ایالات متحده / بریتانیا',
+        language: 'انگلیسی',
+        ageRating: 'PG-13',
+        genres: ['ابرقهرمانی', 'جنایی', 'اکشن'],
+        collection: 'مارول',
+        directorId: 'christopher-nolan',
+        featured: true,
+        poster: 'https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg',
+        backdrop: 'https://image.tmdb.org/t/p/w1280/nMKdUUepR0i5zn0y1T4CsSB5chy.jpg',
+        fallbackBg: 'linear-gradient(135deg, #1E293B 0%, #090D16 100%)',
+        awards: 'برنده ۲ جایزه اسکار (بهترین بازیگر نقش مکمل مرد برای هیث لجر و تدوین صدا)',
+        synopsis: 'با همکاری بتمن، کمیسر جیم گوردون و دادستان مصمم شهر هاروی دنت، جنایت سازمان یافته در گاتهام در آستانه نابودی است؛ اما ظهور مغز متفکر هرج و مرج به نام جوکر، بتمن را در برابر سخت ترین آزمون اخلاقی و روانی زندگی اش قرار می دهد.',
+        trivia: 'شوالیه تاریکی نخستین فیلم بزرگ هالیوودی بود که بخش های مهمی از آن مستقیما با دوربین های ۷۰ میلی متری آیمکس فیلمبرداری شد.',
+        writer: 'جاناتان نولان، کریستوفر نولان',
+        cinematography: 'والی فیستر',
+        music: 'هانس زیمر، جیمز نیوتن هاوارد',
+        editor: 'لی اسمیت',
+        cast: [
+          { actor: 'کریستین بیل', role: 'بروس وین / بتمن' },
+          { actor: 'هیث لجر', role: 'جوکر' },
+          { actor: 'آرون اکهارت', role: 'هاروی دنت' },
+          { actor: 'گری اولدمن', role: 'جیم گوردون' }
+        ]
+      },
+      {
+        id: 'inception',
+        titleFa: 'تلقین',
+        titleEn: 'Inception',
+        year: 2010,
+        imdb: 8.8,
+        metascore: 74,
+        votes: '2.6M',
+        duration: '۱۴۸ دقیقه',
+        country: 'ایالات متحده / بریتانیا',
+        language: 'انگلیسی',
+        ageRating: 'PG-13',
+        genres: ['علمی تخیلی', 'اکشن', 'تریلر'],
+        collection: 'علمی تخیلی',
+        directorId: 'christopher-nolan',
+        featured: false,
+        poster: 'https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg',
+        backdrop: 'https://image.tmdb.org/t/p/w1280/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg',
+        fallbackBg: 'linear-gradient(135deg, #1E3A5F 0%, #101521 100%)',
+        awards: 'برنده ۴ جایزه اسکار از جمله بهترین فیلمبرداری و جلوه های بصری',
+        synopsis: 'دام کاب سارقی حرفه ای است که با نفوذ به لایه های رویا، اسرار ارزشمند را از ناخودآگاه افراد می رباید. حالا فرصتی برای بازگشت به خانه به او داده می شود؛ به شرط آنکه کار غیرممکن «تلقین» یعنی کاشتن یک ایده تازه در اعماق ذهن یک هدف مهم را به سرانجام برساند.',
+        trivia: 'راهروی چرخان مشهور هتل در فیلم به صورت یک سازه مکانیکی غول پیکر و واقعی ساخته شد تا بازیگران در محیطی با گرانش متغیر بازی کنند.',
+        writer: 'کریستوفر نولان',
+        cinematography: 'والی فیستر',
+        music: 'هانس زیمر',
+        editor: 'لی اسمیت',
+        cast: [
+          { actor: 'لئوناردو دی کاپریو', role: 'دام کاب' },
+          { actor: 'جوزف گوردون لویت', role: 'آرتور' },
+          { actor: 'تام هاردی', role: 'ایمز' },
+          { actor: 'ماریون کوتیار', role: 'مال' }
+        ]
+      },
+      {
+        id: 'avengers-infinity-war',
+        titleFa: 'انتقام جویان: جنگ ابدیت',
+        titleEn: 'Avengers: Infinity War',
+        year: 2018,
+        imdb: 8.4,
+        metascore: 68,
+        votes: '1.2M',
+        duration: '۱۴۹ دقیقه',
+        country: 'ایالات متحده',
+        language: 'انگلیسی',
+        ageRating: 'PG-13',
+        genres: ['ابرقهرمانی', 'اکشن', 'علمی تخیلی'],
+        collection: 'مارول',
+        directorId: 'russo-brothers',
+        featured: false,
+        poster: 'https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg',
+        backdrop: 'https://image.tmdb.org/t/p/w1280/mDfJG3LC3Dqb67AZ52x3Z0jU0uB.jpg',
+        fallbackBg: 'linear-gradient(135deg, #581C87 0%, #140D1E 100%)',
+        awards: 'نامزد اسکار بهترین جلوه های بصری و برنده جوایز متعدد مخاطبان',
+        synopsis: 'انتقام جویان و متحدانشان از جمله نگهبانان کهکشان و دکتر استرنج باید آماده فداکاری نهایی شوند تا تانوس قدرتمند را پیش از جمع آوری هر شش سنگ ابدیت و نابودی نیمی از جهان متوقف کنند.',
+        trivia: 'این فیلم نخستین اثر تاریخ هالیوود بود که به صورت کامل از ابتدا تا انتها با دوربین های دیجیتال آیمکس فیلمبرداری شد.',
+        writer: 'کریستوفر مارکوس، استیون مک فیلی',
+        cinematography: 'ترنت اوپالاک',
+        music: 'آلن سیلوستری',
+        editor: 'جفری فورد، متیو اشمیت',
+        cast: [
+          { actor: 'جاش برولین', role: 'تانوس' },
+          { actor: 'رابرت داونی جونیور', role: 'تونی استارک / مرد آهنی' },
+          { actor: 'بندیکت کامبربچ', role: 'دکتر استرنج' },
+          { actor: 'تام هالند', role: 'پیتر پارکر / مرد عنکبوتی' }
+        ]
+      },
+      {
+        id: 'spider-verse',
+        titleFa: 'مرد عنکبوتی: در میان دنیای عنکبوتی',
+        titleEn: 'Spider-Man: Across the Spider-Verse',
+        year: 2023,
+        imdb: 8.5,
+        metascore: 86,
+        votes: '410K',
+        duration: '۱۴۰ دقیقه',
+        country: 'ایالات متحده',
+        language: 'انگلیسی',
+        ageRating: 'PG',
+        genres: ['ابرقهرمانی', 'انیمیشن', 'اکشن'],
+        collection: 'مارول',
+        directorId: 'russo-brothers',
+        featured: false,
+        poster: 'https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg',
+        backdrop: 'https://image.tmdb.org/t/p/w1280/4HodYYKEIsGOdinkGi2Ucz6X9i0.jpg',
+        fallbackBg: 'linear-gradient(135deg, #991B1B 0%, #190D16 100%)',
+        awards: 'نامزد اسکار بهترین انیمیشن و برنده ۷ جایزه انی از جمله بهترین فیلم',
+        synopsis: 'مایلز مورالز دوباره با گوئن استیسی همراه می شود و به قلب چندجهانی پرتاب می گردد؛ جایی که با انجمنی از مردان عنکبوتی برای حفاظت از موجودیت جهان ها روبه رو می شود، اما اختلاف بر سر مقابله با تهدیدی تازه او را مقابل همه قرار می دهد.',
+        trivia: 'در این انیمیشن شش سبک هنری کاملا متفاوت برای شش جهان مختلف طراحی شد و بیش از هزار هنرمند روی آن کار کردند.',
+        writer: 'فیل لرد، کریستوفر میلر، دیوید کالاهام',
+        cinematography: 'انیمیشن و کارگردانی هنری چندسبکی',
+        music: 'دنیل پمبرتون',
+        editor: 'مایکل اندروز',
+        cast: [
+          { actor: 'شامیک مور', role: 'مایلز مورالز' },
+          { actor: 'هیلی استاینفلد', role: 'گوئن استیسی' },
+          { actor: 'اسکار آیزاک', role: 'میگل اوهارا' },
+          { actor: 'جیک جانسون', role: 'پیتر بی. پارکر' }
+        ]
+      },
+      {
+        id: 'guardians-vol-3',
+        titleFa: 'نگهبانان کهکشان: بخش ۳',
+        titleEn: 'Guardians of the Galaxy Vol. 3',
+        year: 2023,
+        imdb: 7.9,
+        metascore: 64,
+        votes: '405K',
+        duration: '۱۵۰ دقیقه',
+        country: 'ایالات متحده',
+        language: 'انگلیسی',
+        ageRating: 'PG-13',
+        genres: ['ابرقهرمانی', 'علمی تخیلی', 'اکشن'],
+        collection: 'مارول',
+        directorId: 'james-gunn',
+        featured: false,
+        poster: 'https://image.tmdb.org/t/p/w500/r2J02Z2OpNTctfOSN1Ydgii51I3.jpg',
+        backdrop: 'https://image.tmdb.org/t/p/w1280/5YZbUmjbMa3ClvSW1Wj3D6XGolb.jpg',
+        fallbackBg: 'linear-gradient(135deg, #831843 0%, #171022 100%)',
+        awards: 'نامزد اسکار بهترین جلوه های بصری و تحسین شده به عنوان پایانی باشکوه برای سه گانه',
+        synopsis: 'پیتر کوئیل که هنوز از فقدان گامورا در رنج است، باید بار دیگر تیم نگهبانان کهکشان را متحد کند تا در ماموریتی احساسی و خطرناک برای نجات جان راکت، با گذشته تاریک و خالق بی رحم او روبه رو شوند.',
+        trivia: 'فیلم با ثبت رکورد بیش از ۲۲ هزار قطعه گریم پروتزی، رکورد جهانی گینس در استفاده از جلوه های گریم عملی را شکست.',
+        writer: 'جیمز گان',
+        cinematography: 'هنری براهام',
+        music: 'جان مورفی',
+        editor: 'فرد راسکین، گرگ داوریا',
+        cast: [
+          { actor: 'کریس پرت', role: 'پیتر کوئیل / استارلرد' },
+          { actor: 'بردلی کوپر', role: 'صدای راکت' },
+          { actor: 'زوئی سالدانا', role: 'گامورا' },
+          { actor: 'کارن گیلان', role: 'نبیولا' }
+        ]
+      },
+      {
+        id: 'the-batman',
+        titleFa: 'بتمن',
+        titleEn: 'The Batman',
+        year: 2022,
+        imdb: 7.8,
+        metascore: 72,
+        votes: '830K',
+        duration: '۱۷۶ دقیقه',
+        country: 'ایالات متحده',
+        language: 'انگلیسی',
+        ageRating: 'PG-13',
+        genres: ['ابرقهرمانی', 'جنایی', 'تریلر'],
+        collection: 'مارول',
+        directorId: 'matt-reeves',
+        featured: false,
+        poster: 'https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg',
+        backdrop: 'https://image.tmdb.org/t/p/w1280/rvtdN5XkWAfGX6xDuPL6yYS2seK.jpg',
+        fallbackBg: 'linear-gradient(135deg, #7F1D1D 0%, #120B0D 100%)',
+        awards: 'نامزد ۳ جایزه اسکار (صدا، گریم و جلوه های بصری)',
+        synopsis: 'در دومین سال مبارزه با جرم و جنایت در گاتهام بارانی، بتمن هنگام تعقیب قاتلی مرموز به نام ریدلر که نخبگان شهر را هدف قرار می دهد، پرده از فساد عمیقی برمی دارد که به تاریخچه خانواده خودش گره خورده است.',
+        trivia: 'گریگ فریزر برای فیلمبرداری بتمن از لنزهای آنامورفیک دست ساز استفاده کرد تا فضای تاریک و نوآر دهه هفتاد را به گاتهام بیاورد.',
+        writer: 'مت ریوز، پیتر کریگ',
+        cinematography: 'گریگ فریزر',
+        music: 'مایکل جاکینو',
+        editor: 'ویلیام هوی، تایلر نلسون',
+        cast: [
+          { actor: 'رابرت پتینسون', role: 'بروس وین / بتمن' },
+          { actor: 'زوئی کراویتز', role: 'سلینا کایل' },
+          { actor: 'پل دینو', role: 'ریدلر' },
+          { actor: 'کالین فارل', role: 'پنگوئن' }
+        ]
+      },
+      {
+        id: 'blade-runner-2049',
+        titleFa: 'بلید رانر ۲۰۴۹',
+        titleEn: 'Blade Runner 2049',
+        year: 2017,
+        imdb: 8.0,
+        metascore: 81,
+        votes: '690K',
+        duration: '۱۶۴ دقیقه',
+        country: 'ایالات متحده / کانادا',
+        language: 'انگلیسی',
+        ageRating: 'R',
+        genres: ['علمی تخیلی', 'تریلر', 'درام'],
+        collection: 'علمی تخیلی',
+        directorId: 'denis-villeneuve',
+        featured: false,
+        poster: 'https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg',
+        backdrop: 'https://image.tmdb.org/t/p/w1280/sAtoMqDVhNDQBc3QJL3RF6hlhGq.jpg',
+        fallbackBg: 'linear-gradient(135deg, #9A3412 0%, #0F172A 100%)',
+        awards: 'برنده ۲ جایزه اسکار (بهترین فیلمبرداری برای راجر دیکینز و بهترین جلوه های بصری)',
+        synopsis: 'مامور کی، یک بلید رانر جدید در لس آنجلس سال ۲۰۴۹، رازی دیرینه و مدفون را کشف می کند که می تواند باقی مانده نظم جامعه را به آشوب بکشاند. این کشف او را به جستجوی ریک دکارد، بلید رانر ناپدیدشده سی سال پیش، می کشاند.',
+        trivia: 'راجر دیکینز پس از چهارده بار نامزدی در طول دوران حرفه ای، سرانجام برای نورپردازی شاهکار همین فیلم نخستین اسکار خود را دریافت کرد.',
+        writer: 'همپتون فانچر، مایکل گرین',
+        cinematography: 'راجر دیکینز',
+        music: 'هانس زیمر، بنجامین والفیش',
+        editor: 'جو واکر',
+        cast: [
+          { actor: 'رایان گاسلینگ', role: 'مامور کی' },
+          { actor: 'هریسون فورد', role: 'ریک دکارد' },
+          { actor: 'آنا د آرماس', role: 'جوی' },
+          { actor: 'جرد لتو', role: 'نیاندر والاس' }
+        ]
+      },
+      {
+        id: 'parasite',
+        titleFa: 'انگل',
+        titleEn: 'Parasite',
+        year: 2019,
+        imdb: 8.5,
+        metascore: 96,
+        votes: '1.0M',
+        duration: '۱۳۲ دقیقه',
+        country: 'کره جنوبی',
+        language: 'کره ای',
+        ageRating: 'R',
+        genres: ['تریلر', 'درام', 'جنایی'],
+        collection: 'درام',
+        directorId: 'bong-joon-ho',
+        featured: false,
+        poster: 'https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg',
+        backdrop: 'https://image.tmdb.org/t/p/w1280/TU9NIjwzjoKPwQHoHshkFcQUCG.jpg',
+        fallbackBg: 'linear-gradient(135deg, #14532D 0%, #0D1410 100%)',
+        awards: 'برنده ۴ جایزه اسکار (بهترین فیلم، کارگردانی، فیلمنامه و فیلم بین المللی) و نخل طلای کن',
+        synopsis: 'اعضای خانواده کم درآمد کیم که در زیرزمینی تنگ زندگی می کنند، با نقشه ای حساب شده یکی پس از دیگری وارد خانه مجلل خانواده ثروتمند پارک می شوند؛ اما کشف رازی غیرمنتظره در دل این خانه، همه چیز را از کنترل خارج می کند.',
+        trivia: 'عمارت مدرن خانواده پارک در واقع یک دکور کامل و مهندسی شده بود که بونگ جون هو آن را دقیقا بر اساس مسیر حرکت خورشید و قاب های فیلمنامه طراحی کرد.',
+        writer: 'بونگ جون هو، هان جین وون',
+        cinematography: 'هونگ کیونگ پیو',
+        music: 'جونگ جه ایل',
+        editor: 'یانگ جین مو',
+        cast: [
+          { actor: 'سونگ کانگ هو', role: 'کی تک' },
+          { actor: 'لی سون کیون', role: 'آقای پارک' },
+          { actor: 'چو یو جونگ', role: 'خانم پارک' },
+          { actor: 'چوی وو شیک', role: 'کی وو' }
+        ]
+      },
+      {
+        id: 'joker',
+        titleFa: 'جوکر',
+        titleEn: 'Joker',
+        year: 2019,
+        imdb: 8.4,
+        metascore: 59,
+        votes: '1.5M',
+        duration: '۱۲۲ دقیقه',
+        country: 'ایالات متحده',
+        language: 'انگلیسی',
+        ageRating: 'R',
+        genres: ['جنایی', 'درام', 'تریلر'],
+        collection: 'درام',
+        directorId: 'todd-phillips',
+        featured: false,
+        poster: 'https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg',
+        backdrop: 'https://image.tmdb.org/t/p/w1280/n6bUvigpRFqSwmPp1m2YADdbRBc.jpg',
+        fallbackBg: 'linear-gradient(135deg, #854D0E 0%, #19110A 100%)',
+        awards: 'برنده ۲ جایزه اسکار (بهترین بازیگر نقش اول مرد برای واکین فینیکس و موسیقی متن) و شیر طلایی ونیز',
+        synopsis: 'در گاتهام پرآشوب سال ۱۹۸۱، آرتور فلک کمدین شکست خورده و منزوی که زیر فشار بی رحمی جامعه و مشکلات روانی قرار دارد، به تدریج در سراشیبی فروپاشی می افتد و به نماد شورش و هرج و مرج شهر تبدیل می شود.',
+        trivia: 'واکین فینیکس برای رسیدن به فیزیک تکیده آرتور فلک بیش از ۲۳ کیلوگرم وزن کم کرد و خنده عصبی او را بر اساس اختلالات عصبی واقعی تمرین نمود.',
+        writer: 'تاد فیلیپس، اسکات سیلور',
+        cinematography: 'لارنس شر',
+        music: 'هیلدور گودنادوتیر',
+        editor: 'جف گروث',
+        cast: [
+          { actor: 'واکین فینیکس', role: 'آرتور فلک / جوکر' },
+          { actor: 'رابرت دنیرو', role: 'موری فرانکلین' },
+          { actor: 'زازی بیتز', role: 'سوفی داموند' },
+          { actor: 'فرانسیس کانروی', role: 'پنی فلک' }
+        ]
+      }
+    ];
+
+    const GENRE_INFO = {
+      'ابرقهرمانی': { desc: 'دنیای سینمایی مارول، دی سی و نبردهای بزرگ ابرقهرمانی با جلوه های بصری تماشایی.', backdrop: 'https://image.tmdb.org/t/p/w780/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg' },
+      'علمی تخیلی': { desc: 'سفر در زمان و فضا، آینده نگری، هوش مصنوعی و جهان های حماسی بی مرز.', backdrop: 'https://image.tmdb.org/t/p/w780/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg' },
+      'اکشن': { desc: 'سکانس های پرهیجان، ریتم تند و نبردهای نفس گیر در مقیاس بزرگ هالیوود.', backdrop: 'https://image.tmdb.org/t/p/w780/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg' },
+      'جنایی': { desc: 'معماهای تاریک شهری، تقابل عدالت و هرج و مرج و روایت های نفس گیر پلیسی.', backdrop: 'https://image.tmdb.org/t/p/w780/nMKdUUepR0i5zn0y1T4CsSB5chy.jpg' },
+      'درام': { desc: 'داستان های انسانی عمیق، کشمکش های اخلاقی و اجراهای فراموش نشدنی برندگان اسکار.', backdrop: 'https://image.tmdb.org/t/p/w780/fm6KqXpk3M2HVveHwCrBSSBaO0V.jpg' },
+      'تریلر': { desc: 'تعلیق لحظه به لحظه، تنش روانشناختی و پیچش های داستانی غیرمنتظره.', backdrop: 'https://image.tmdb.org/t/p/w780/TU9NIjwzjoKPwQHoHshkFcQUCG.jpg' },
+      'حماسی': { desc: 'آثار عظیم با مقیاس بصری و روایی ماندگار برای پرده بزرگ سینما.', backdrop: 'https://image.tmdb.org/t/p/w780/xOMo8BRK7PfcJv9JCnx7s5hj0PX.jpg' },
+      'انیمیشن': { desc: 'انیمیشن های نوآورانه با کارگردانی هنری خیره کننده و داستان پردازی قدرتمند.', backdrop: 'https://image.tmdb.org/t/p/w780/4HodYYKEIsGOdinkGi2Ucz6X9i0.jpg' },
+      'تاریخی': { desc: 'بازآفرینی رویدادها و شخصیت های سرنوشت ساز معاصر با دقت سینمایی.', backdrop: 'https://image.tmdb.org/t/p/w780/fm6KqXpk3M2HVveHwCrBSSBaO0V.jpg' }
+    };
+
+    /* ==========================================================================
+       ۳. وضعیت برنامه، ذخیره سازی لیست تماشا و ابزارهای کمکی
+       ========================================================================== */
+    const state = {
+      route: 'home',
+      param: null,
+      heroIndex: 0,
+      heroTimer: null,
+      archiveQuery: '',
+      archiveGenre: 'همه',
+      archiveEra: 'همه',
+      archiveMinImdb: 0,
+      archiveSort: 'imdb-desc',
+      archiveViewMode: 'grid',
+      topFilter: 'همه',
+      watchlist: []
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('ghab_watchlist_v2') || '[]');
+      if (Array.isArray(saved)) state.watchlist = saved;
+    } catch (e) {
+      state.watchlist = [];
+    }
+
+    const featuredMovies = MOVIES.filter(m => m.featured);
+    const getMovie = (id) => MOVIES.find(m => m.id === id);
+    const getDirector = (id) => DIRECTORS.find(d => d.id === id);
+    const getDirectorMovies = (dirId) => MOVIES.filter(m => m.directorId === dirId);
+    const toFaNum = (val) => String(val).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    const isSaved = (movieId) => state.watchlist.includes(movieId);
+
+    /* سیستم fallback هوشمند و بدون باگ برای پوستر در صورت قطعی یا محدودیت اینترنت */
+    window.handlePosterError = function(imgEl, movieId) {
+      const m = getMovie(movieId);
+      if (!m || !imgEl || !imgEl.parentElement) return;
+      const fallback = document.createElement('div');
+      fallback.className = 'w-full h-full flex flex-col justify-between p-4 text-right select-none';
+      fallback.style.background = m.fallbackBg;
+      fallback.innerHTML = `
+        <div class="flex items-center justify-between text-[11px] text-white/70 font-latin">
+          <span>${m.year}</span>
+          <span class="text-imdb font-bold">★ ${m.imdb.toFixed(1)}</span>
+        </div>
+        <div class="my-auto py-3">
+          <div class="text-base font-extrabold text-white leading-snug">${m.titleFa}</div>
+          <div class="font-latin text-[11px] text-white/70 mt-1" dir="ltr">${m.titleEn}</div>
+        </div>
+        <div class="text-[11px] text-white/60 border-t border-white/15 pt-2">${m.genres.slice(0, 2).join(' • ')}</div>
+      `;
+      imgEl.replaceWith(fallback);
+    };
+
+    window.handleBackdropError = function(imgEl, movieId) {
+      const m = getMovie(movieId);
+      if (!m || !imgEl) return;
+      imgEl.style.display = 'none';
+      if (imgEl.parentElement) {
+        imgEl.parentElement.style.background = m.fallbackBg;
+      }
+    };
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastText');
+      if (!toast || !text) return;
+      text.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function toggleWatchlist(movieId, event) {
+      if (event) event.stopPropagation();
+      const movie = getMovie(movieId);
+      if (!movie) return;
+
+      if (isSaved(movieId)) {
+        state.watchlist = state.watchlist.filter(id => id !== movieId);
+        showToast(`«${movie.titleFa}» از لیست تماشا حذف شد`);
+      } else {
+        state.watchlist.push(movieId);
+        showToast(`«${movie.titleFa}» به لیست تماشا اضافه شد`);
+      }
+
+      try {
+        localStorage.setItem('ghab_watchlist_v2', JSON.stringify(state.watchlist));
+      } catch (e) {}
+
+      updateWatchlistUI();
+      renderCurrentRoute(false);
+    }
+
+    function updateWatchlistUI() {
+      const badge = document.getElementById('watchlistBadge');
+      if (badge) badge.textContent = state.watchlist.length;
+
+      const listEl = document.getElementById('watchlistItems');
+      if (!listEl) return;
+
+      if (state.watchlist.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-14 space-y-3">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-card border border-white/[0.08] flex items-center justify-center text-silver">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+            </div>
+            <p class="text-sm text-silver">لیست تماشای شما فعلا خالی است.</p>
+            <button type="button" onclick="toggleWatchlistDrawer(false); navigate('archive');" class="inline-flex items-center gap-1.5 text-xs font-bold text-imdb hover:underline">
+              مرور آرشیو فیلم ها ←
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = state.watchlist.map(id => {
+        const m = getMovie(id);
+        if (!m) return '';
+        const d = getDirector(m.directorId);
+        return `
+          <div class="bg-card border border-white/[0.08] rounded-xl p-3 flex items-center gap-3 hover:border-imdb/40 transition-colors">
+            <div onclick="toggleWatchlistDrawer(false); navigate('movie', '${m.id}');" class="w-12 h-[72px] rounded-lg overflow-hidden shrink-0 cursor-pointer bg-panel">
+              <img src="${m.poster}" alt="${m.titleFa}" class="w-full h-full object-cover" onerror="handlePosterError(this, '${m.id}')" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <button type="button" onclick="toggleWatchlistDrawer(false); navigate('movie', '${m.id}');" class="text-sm font-bold text-ivory hover:text-imdb transition-colors text-right block truncate w-full">${m.titleFa}</button>
+              <div class="text-xs text-silver mt-0.5 truncate">${d ? d.nameFa : ''} • <span class="font-latin">${m.year}</span></div>
+              <div class="font-latin text-xs font-bold text-imdb mt-1">★ ${m.imdb.toFixed(1)}</div>
+            </div>
+            <button type="button" onclick="toggleWatchlist('${m.id}', event)" class="p-2 rounded-lg text-silver hover:text-crimson hover:bg-white/[0.05] transition-colors shrink-0" title="حذف از لیست">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleWatchlistDrawer(open) {
+      const overlay = document.getElementById('watchlistOverlay');
+      const drawer = document.getElementById('watchlistDrawer');
+      if (open) {
+        updateWatchlistUI();
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(() => drawer.classList.remove('-translate-x-full'));
+      } else {
+        drawer.classList.add('-translate-x-full');
+        setTimeout(() => overlay.classList.add('hidden'), 260);
+      }
+    }
+
+    function copyMovieLink(movieId) {
+      const m = getMovie(movieId);
+      const url = `${window.location.origin}${window.location.pathname}#movie/${movieId}`;
+      const temp = document.createElement('textarea');
+      temp.value = url;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(`لینک فیلم «${m ? m.titleFa : ''}» کپی شد`);
+      } catch (err) {
+        showToast('لینک آماده اشتراک گذاری است');
+      }
+      document.body.removeChild(temp);
+    }
+
+    /* ==========================================================================
+       ۴. کامپوننت کارت فیلم (کاملاً بدون باگ، بدون نصف شدن متن در RTL)
+       ========================================================================== */
+    function renderMovieCard(movie) {
+      const director = getDirector(movie.directorId);
+      const saved = isSaved(movie.id);
+
+      return `
+        <article
+          onclick="navigate('movie', '${movie.id}')"
+          class="movie-card group cursor-pointer bg-card border border-white/[0.08] rounded-2xl overflow-hidden flex flex-col h-full"
+        >
+          <!-- پوستر رسمی ۲ به ۳ با نشانگر امتیاز و دکمه ذخیره -->
+          <div class="relative aspect-[2/3] w-full bg-panel overflow-hidden">
+            <img
+              src="${movie.poster}"
+              alt="پوستر فیلم ${movie.titleFa}"
+              loading="lazy"
+              class="poster-img w-full h-full object-cover object-center block"
+              onerror="handlePosterError(this, '${movie.id}')"
+            />
+            <!-- گرادیان ملایم پایین و بالای پوستر برای خوانایی بج ها -->
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/35"></div>
+
+            <!-- امتیاز IMDb بالا راست -->
+            <div class="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-black/75 backdrop-blur-md border border-white/10 font-latin text-xs font-bold text-imdb">
+              <svg class="w-3.5 h-3.5 fill-imdb" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.955a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 00-.364 1.118l1.287 3.955c.3.921-.755 1.688-1.54 1.118l-3.368-2.448a1 1 0 00-1.176 0l-3.368 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.955a1 1 0 00-.364-1.118L2.063 9.382c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.955z"/></svg>
+              <span>${movie.imdb.toFixed(1)}</span>
+            </div>
+
+            <!-- دکمه بوکمارک بالا چپ -->
+            <button
+              type="button"
+              onclick="toggleWatchlist('${movie.id}', event)"
+              title="${saved ? 'حذف از لیست تماشا' : 'افزودن به لیست تماشا'}"
+              class="absolute top-2.5 left-2.5 w-8 h-8 rounded-lg flex items-center justify-center backdrop-blur-md border transition-colors ${saved ? 'bg-imdb text-cinema border-imdb' : 'bg-black/70 text-white/90 border-white/15 hover:border-imdb hover:text-imdb'}"
+            >
+              <svg class="w-4 h-4" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+              </svg>
+            </button>
+
+            <!-- نوار اکشن هاور روی پوستر -->
+            <div class="card-hover-bar hidden sm:flex absolute bottom-2.5 inset-x-2.5 items-center justify-between gap-2 bg-black/80 backdrop-blur-md border border-white/10 rounded-xl px-3 py-2 text-[11px] text-ivory">
+              <span class="font-medium">${movie.duration}</span>
+              <span class="text-imdb font-bold">مشاهده پرونده ←</span>
+            </div>
+          </div>
+
+          <!-- اطلاعات متنی کامل و خوانا زیر پوستر (بدون بریدگی) -->
+          <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-1">
+              <h3 class="movie-title text-sm sm:text-[15px] font-bold text-ivory leading-snug transition-colors">
+                ${movie.titleFa}
+              </h3>
+              <p class="font-latin text-[11px] text-silver/90 leading-snug truncate" dir="ltr" style="text-align: right;">
+                ${movie.titleEn}
+              </p>
+            </div>
+
+            <div class="pt-2.5 border-t border-white/[0.07] space-y-2">
+              <div class="flex items-center justify-between gap-2 text-xs text-silver">
+                <span class="truncate font-medium text-ivory/80">${director ? director.nameFa : ''}</span>
+                <span class="font-latin shrink-0 text-[11px] px-2 py-0.5 rounded bg-panel border border-white/[0.08] text-silver">${movie.year}</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${movie.genres.slice(0, 2).map(g => `
+                  <span class="text-[10px] px-2 py-0.5 rounded-md bg-white/[0.05] text-silver">${g}</span>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    /* ==========================================================================
+       ۵. سیستم مسیریابی SPA
+       ========================================================================== */
+    function navigate(route, param = null, options = {}) {
+      clearInterval(state.heroTimer);
+      state.route = route;
+      state.param = param;
+
+      if (route === 'archive') {
+        if (options.resetFilters) {
+          state.archiveQuery = '';
+          state.archiveGenre = 'همه';
+          state.archiveEra = 'همه';
+          state.archiveMinImdb = 0;
+        }
+        if (options.genre) {
+          state.archiveGenre = options.genre;
+        }
+      }
+
+      const newHash = param ? `#${route}/${param}` : `#${route}`;
+      if (window.location.hash !== newHash) {
+        try {
+          history.pushState(null, '', newHash);
+        } catch (err) {
+          window.location.hash = newHash;
+        }
+      }
+
+      closeMobileDrawer();
+      hideHeaderDropdown();
+      renderCurrentRoute(true);
+    }
+
+    function updateActiveNav() {
+      const activeKey =
+        state.route === 'movie' ? 'archive' :
+        state.route === 'director' ? 'directors' :
+        state.route;
+
+      document.querySelectorAll('.nav-link').forEach(el => {
+        if (el.dataset.nav === activeKey) {
+          el.classList.add('text-imdb', 'bg-white/[0.06]', 'font-bold');
+          el.classList.remove('text-silver');
+        } else {
+          el.classList.remove('text-imdb', 'bg-white/[0.06]', 'font-bold');
+          el.classList.add('text-silver');
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(el => {
+        if (el.dataset.nav === activeKey) {
+          el.classList.add('text-imdb', 'bg-card', 'font-bold');
+          el.classList.remove('text-silver');
+        } else {
+          el.classList.remove('text-imdb', 'bg-card', 'font-bold');
+          el.classList.add('text-silver');
+        }
+      });
+    }
+
+    function renderCurrentRoute(scrollTop = true) {
+      updateActiveNav();
+      const root = document.getElementById('appRoot');
+
+      if (state.route === 'home') {
+        root.innerHTML = renderHomePage();
+        startHeroAutoPlay();
+      } else if (state.route === 'archive') {
+        root.innerHTML = renderArchivePage();
+        bindArchiveEvents();
+      } else if (state.route === 'movie') {
+        root.innerHTML = renderMovieDetailPage(state.param);
+      } else if (state.route === 'directors') {
+        root.innerHTML = renderDirectorsPage();
+      } else if (state.route === 'director') {
+        root.innerHTML = renderDirectorDetailPage(state.param);
+      } else if (state.route === 'top') {
+        root.innerHTML = renderTopPage();
+      } else if (state.route === 'genres') {
+        root.innerHTML = renderGenresPage();
+      } else {
+        root.innerHTML = renderHomePage();
+        startHeroAutoPlay();
+      }
+
+      if (scrollTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    /* ==========================================================================
+       ۶. صفحه اصلی (هیرو تمام عرض سینمایی + بخش های برگزیده)
+       ========================================================================== */
+    function renderHomePage() {
+      const hero = featuredMovies[state.heroIndex] || featuredMovies[0];
+      const heroDir = getDirector(hero.directorId);
+      const heroSaved = isSaved(hero.id);
+
+      const marvelAndAction = MOVIES.filter(m => m.genres.includes('ابرقهرمانی') || m.genres.includes('اکشن')).slice(0, 8);
+      const topRanked = [...MOVIES].sort((a, b) => b.imdb - a.imdb).slice(0, 6);
+      const genreKeys = Object.keys(GENRE_INFO);
+
+      return `
+        <div class="page-animate">
+
+          <!-- ========== هیرو تمام عرض سینمایی با بک دراپ واقعی ========== -->
+          <section
+            id="heroSection"
+            onmouseenter="pauseHeroAutoPlay()"
+            onmouseleave="startHeroAutoPlay()"
+            class="relative w-full min-h-[560px] sm:min-h-[620px] flex flex-col justify-end overflow-hidden border-b border-white/[0.08]"
+          >
+            <!-- تصویر پس زمینه واید اسکرین -->
+            <div class="absolute inset-0 z-0">
+              <img
+                src="${hero.backdrop}"
+                alt="${hero.titleFa}"
+                fetchpriority="high"
+                class="w-full h-full object-cover object-center scale-[1.01]"
+                onerror="handleBackdropError(this, '${hero.id}')"
+              />
+              <div class="absolute inset-0 hero-scrim-rtl"></div>
+            </div>
+
+            <!-- محتوای هیرو -->
+            <div class="relative z-10 max-w-[1320px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-16 pb-8 sm:pb-10 space-y-8">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+
+                <!-- متن و اطلاعات فیلم -->
+                <div class="lg:col-span-8 space-y-5">
+                  <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-imdb text-cinema font-extrabold">
+                      <svg class="w-3.5 h-3.5 fill-cinema" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.955a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 00-.364 1.118l1.287 3.955c.3.921-.755 1.688-1.54 1.118l-3.368-2.448a1 1 0 00-1.176 0l-3.368 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.955a1 1 0 00-.364-1.118L2.063 9.382c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.955z"/></svg>
+                      <span class="font-latin">${hero.imdb.toFixed(1)}</span>
+                      <span class="font-latin text-[10px] opacity-80">IMDb</span>
+                    </span>
+                    <span class="px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 font-latin font-semibold text-ivory">${hero.year}</span>
+                    <span class="px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-ivory">${hero.duration}</span>
+                    <span class="px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 font-latin text-silver">${hero.ageRating}</span>
+                    <span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 font-latin font-semibold">
+                      Metascore ${hero.metascore}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h1 class="text-3xl sm:text-5xl lg:text-[3.4rem] font-black text-white leading-[1.2] tracking-tight drop-shadow">
+                      ${hero.titleFa}
+                    </h1>
+                    <p class="font-latin text-sm sm:text-lg text-white/75 font-medium mt-2 tracking-wide">
+                      ${hero.titleEn}
+                    </p>
+                  </div>
+
+                  <p class="text-sm sm:text-[15px] text-white/85 leading-relaxed max-w-2xl">
+                    ${hero.synopsis}
+                  </p>
+
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-white/80">
+                    <div>
+                      <span class="text-silver">کارگردان:</span>
+                      <button type="button" onclick="navigate('director', '${heroDir.id}')" class="font-bold text-white hover:text-imdb transition-colors mr-1 underline underline-offset-4 decoration-white/25">
+                        ${heroDir.nameFa}
+                      </button>
+                    </div>
+                    <span class="text-white/25">|</span>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${hero.genres.map(g => `
+                        <button type="button" onclick="navigate('archive', null, { genre: '${g}' })" class="px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-imdb hover:text-cinema text-xs transition-colors">${g}</button>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <button type="button" onclick="navigate('movie', '${hero.id}')" class="inline-flex items-center gap-2 bg-imdb text-cinema font-extrabold text-sm px-6 py-3 rounded-xl hover:bg-amber-400 transition-colors shadow-lg shadow-imdb/20">
+                      <span>مشاهده پرونده کامل فیلم</span>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m0 0l6 6m-6-6l6-6"/></svg>
+                    </button>
+                    <button type="button" onclick="toggleWatchlist('${hero.id}', event)" class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 text-white font-semibold text-sm px-5 py-3 rounded-xl hover:bg-white/20 transition-colors">
+                      <svg class="w-4 h-4 ${heroSaved ? 'text-imdb' : ''}" fill="${heroSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                      <span>${heroSaved ? 'ذخیره شده در لیست' : 'افزودن به لیست تماشا'}</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- پوستر شناور سمت چپ روی دسکتاپ -->
+                <div class="hidden lg:flex lg:col-span-4 justify-end">
+                  <div onclick="navigate('movie', '${hero.id}')" class="cursor-pointer w-[235px] aspect-[2/3] rounded-2xl overflow-hidden border border-white/20 shadow-2xl shadow-black/80 hover:scale-[1.03] transition-transform">
+                    <img src="${hero.poster}" alt="${hero.titleFa}" class="w-full h-full object-cover" onerror="handlePosterError(this, '${hero.id}')" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- نوار انتخابگر ۵ فیلم برگزیده پایین هیرو -->
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-2">
+                ${featuredMovies.map((fm, idx) => {
+                  const active = idx === state.heroIndex;
+                  return `
+                    <button
+                      type="button"
+                      onclick="selectHeroSlide(${idx})"
+                      class="group relative text-right rounded-xl p-2.5 border transition-all overflow-hidden ${active ? 'bg-white/15 border-imdb/70 backdrop-blur-md' : 'bg-black/45 border-white/10 hover:bg-white/10 backdrop-blur-sm'}"
+                    >
+                      <div class="flex items-center gap-2.5">
+                        <img src="${fm.poster}" alt="${fm.titleFa}" class="w-8 h-11 rounded object-cover shrink-0 border border-white/15" onerror="this.style.display='none'" />
+                        <div class="min-w-0 flex-1">
+                          <div class="text-xs font-bold truncate ${active ? 'text-imdb' : 'text-white'}">${fm.titleFa}</div>
+                          <div class="font-latin text-[10px] text-white/65 mt-0.5">★ ${fm.imdb.toFixed(1)} • ${fm.year}</div>
+                        </div>
+                      </div>
+                      ${active ? '<div class="absolute bottom-0 right-0 left-0 h-0.5 bg-white/15"><div class="h-full bg-imdb hero-progress-active"></div></div>' : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== بدنه اصلی صفحه خانه ========== -->
+          <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16 sm:space-y-20">
+
+            <!-- نوار ژانرهای سریع -->
+            <section class="space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <h2 class="text-sm font-bold text-silver">دسترسی سریع بر اساس ژانر</h2>
+                <button type="button" onclick="navigate('genres')" class="text-xs font-bold text-imdb hover:underline">مشاهده همه ژانرها ←</button>
+              </div>
+              <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1">
+                ${genreKeys.map(g => `
+                  <button
+                    type="button"
+                    onclick="navigate('archive', null, { genre: '${g}' })"
+                    class="shrink-0 px-4 py-2 rounded-xl bg-panel border border-white/[0.08] text-xs sm:text-sm font-medium text-ivory hover:border-imdb/60 hover:text-imdb transition-colors"
+                  >${g}</button>
+                `).join('')}
+              </div>
+            </section>
+
+            <!-- بخش ۱: برگزیده های هالیوود و دنیای مارول -->
+            <section class="space-y-6">
+              <div class="flex items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
+                <div>
+                  <span class="text-xs font-bold text-imdb">پیشنهاد ویژه قاب</span>
+                  <h2 class="text-xl sm:text-2xl font-black text-ivory mt-1">برگزیده های هالیوود و دنیای مارول</h2>
+                </div>
+                <button type="button" onclick="navigate('archive', null, { resetFilters: true })" class="shrink-0 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-imdb hover:underline">
+                  <span>کل آرشیو (${toFaNum(MOVIES.length)} فیلم)</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m0 0l6 6m-6-6l6-6"/></svg>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+                ${marvelAndAction.map(m => renderMovieCard(m)).join('')}
+              </div>
+            </section>
+
+            <!-- بخش ۲: رده بندی برترین فیلم ها (با طراحی جدولی مدرن) -->
+            <section class="space-y-6">
+              <div class="flex items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
+                <div>
+                  <span class="text-xs font-bold text-imdb">برترین امتیازهای IMDb</span>
+                  <h2 class="text-xl sm:text-2xl font-black text-ivory mt-1">فهرست فیلم های برتر</h2>
+                </div>
+                <button type="button" onclick="navigate('top')" class="shrink-0 text-xs sm:text-sm font-bold text-imdb hover:underline">جدول کامل برترین ها ←</button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${topRanked.map((m, idx) => {
+                  const d = getDirector(m.directorId);
+                  return `
+                    <article onclick="navigate('movie', '${m.id}')" class="cursor-pointer bg-panel border border-white/[0.08] hover:border-imdb/50 rounded-2xl p-3.5 sm:p-4 flex items-center gap-4 transition-all hover:bg-card">
+                      <span class="font-latin text-xl sm:text-2xl font-black text-white/20 w-8 text-center shrink-0">${String(idx + 1).padStart(2, '0')}</span>
+                      <div class="w-14 h-[84px] rounded-xl overflow-hidden shrink-0 border border-white/10 bg-card">
+                        <img src="${m.poster}" alt="${m.titleFa}" loading="lazy" class="w-full h-full object-cover" onerror="handlePosterError(this, '${m.id}')" />
+                      </div>
+                      <div class="flex-1 min-w-0 space-y-1">
+                        <h3 class="text-sm sm:text-base font-bold text-ivory truncate">${m.titleFa}</h3>
+                        <p class="font-latin text-xs text-silver truncate">${m.titleEn} • ${m.year}</p>
+                        <div class="flex flex-wrap items-center gap-2 text-xs text-silver pt-0.5">
+                          <span class="text-ivory/80">${d ? d.nameFa : ''}</span>
+                          <span>•</span>
+                          <span>${m.genres[0]}</span>
+                        </div>
+                      </div>
+                      <div class="shrink-0 text-left">
+                        <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-imdb/15 border border-imdb/30 font-latin text-sm font-extrabold text-imdb">
+                          ★ ${m.imdb.toFixed(1)}
+                        </div>
+                        <div class="font-latin text-[10px] text-silver text-center mt-1">${m.votes} رای</div>
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+
+            <!-- بخش ۳: کارگردانان شاخص با بنر سینمایی -->
+            <section class="space-y-6">
+              <div class="flex items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
+                <div>
+                  <span class="text-xs font-bold text-imdb">خالقان دنیای تصویر</span>
+                  <h2 class="text-xl sm:text-2xl font-black text-ivory mt-1">کارگردانان شاخص</h2>
+                </div>
+                <button type="button" onclick="navigate('directors')" class="shrink-0 text-xs sm:text-sm font-bold text-imdb hover:underline">همه کارگردانان ←</button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                ${DIRECTORS.slice(0, 4).map(d => renderDirectorCard(d)).join('')}
+              </div>
+            </section>
+
+          </div>
+        </div>
+      `;
+    }
+
+    function selectHeroSlide(index) {
+      state.heroIndex = index;
+      renderCurrentRoute(false);
+    }
+
+    function startHeroAutoPlay() {
+      clearInterval(state.heroTimer);
+      if (state.route !== 'home') return;
+      state.heroTimer = setInterval(() => {
+        state.heroIndex = (state.heroIndex + 1) % featuredMovies.length;
+        renderCurrentRoute(false);
+      }, 7000);
+    }
+
+    function pauseHeroAutoPlay() {
+      clearInterval(state.heroTimer);
+    }
+
+    /* کامپوننت کارت کارگردان */
+    function renderDirectorCard(d) {
+      const films = getDirectorMovies(d.id);
+      const topFilm = [...films].sort((a, b) => b.imdb - a.imdb)[0];
+      const avg = films.length ? (films.reduce((s, f) => s + f.imdb, 0) / films.length).toFixed(1) : '8.0';
+
+      return `
+        <article onclick="navigate('director', '${d.id}')" class="movie-card cursor-pointer bg-card border border-white/[0.08] rounded-2xl overflow-hidden flex flex-col">
+          <!-- بک دراپ شاخص ترین فیلم کارگردان -->
+          <div class="relative h-28 w-full overflow-hidden" style="background: linear-gradient(135deg, ${d.accentFrom}, ${d.accentTo});">
+            ${topFilm ? `<img src="${topFilm.backdrop}" alt="${d.nameFa}" loading="lazy" class="w-full h-full object-cover opacity-55" onerror="this.style.display='none'" />` : ''}
+            <div class="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent"></div>
+            <div class="absolute bottom-3 right-4 flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-panel border border-imdb/40 flex items-center justify-center font-latin font-black text-base text-imdb shadow-lg">
+                ${d.initials}
+              </div>
+              <div>
+                <h3 class="movie-title text-base font-bold text-white leading-tight transition-colors">${d.nameFa}</h3>
+                <p class="font-latin text-[11px] text-white/75">${d.nameEn}</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <p class="text-xs text-silver leading-relaxed line-clamp-2">${d.bio}</p>
+            <div class="pt-3 border-t border-white/[0.07] flex items-center justify-between text-xs">
+              <span class="text-silver">${toFaNum(films.length)} فیلم در آرشیو</span>
+              <span class="font-latin font-bold text-imdb">میانگین ★ ${avg}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    /* ==========================================================================
+       ۷. صفحه آرشیو فیلم ها با جستجو و فیلتر پیشرفته + نمایش گرید/فهرستی
+       ========================================================================== */
+    function renderArchivePage() {
+      const genres = ['همه', ...Object.keys(GENRE_INFO)];
+      return `
+        <div class="page-animate max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
+            <div>
+              <span class="text-xs font-bold text-imdb">بانک اطلاعات جامع</span>
+              <h1 class="text-2xl sm:text-3xl font-black text-ivory mt-1">آرشیو فیلم ها</h1>
+              <p class="text-xs sm:text-sm text-silver mt-1">جستجوی زنده بر اساس عنوان فیلم، کارگردان و بازیگران همراه با فیلتر ژانر، سال و امتیاز IMDb</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="archiveCount" class="text-xs font-medium text-silver"></span>
+              <div class="inline-flex bg-panel border border-white/[0.1] rounded-xl p-1">
+                <button type="button" id="viewGridBtn" class="p-1.5 rounded-lg transition-colors ${state.archiveViewMode === 'grid' ? 'bg-imdb text-cinema' : 'text-silver hover:text-ivory'}" title="نمایش پوستری">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                </button>
+                <button type="button" id="viewListBtn" class="p-1.5 rounded-lg transition-colors ${state.archiveViewMode === 'list' ? 'bg-imdb text-cinema' : 'text-silver hover:text-ivory'}" title="نمایش فهرستی">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- پنل فیلتر -->
+          <div class="bg-panel border border-white/[0.08] rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+              <div class="md:col-span-5 relative">
+                <input
+                  id="archiveSearchInput"
+                  type="text"
+                  value="${state.archiveQuery}"
+                  placeholder="نام فیلم (فارسی یا انگلیسی)، کارگردان یا بازیگر..."
+                  class="w-full bg-cinema border border-white/[0.1] rounded-xl py-2.5 pr-9 pl-3 text-sm text-ivory placeholder:text-silver/70 focus:outline-none focus:border-imdb/70"
+                />
+                <svg class="w-4 h-4 text-silver absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+              </div>
+
+              <div class="md:col-span-2">
+                <select id="archiveEraSelect" class="w-full bg-cinema border border-white/[0.1] rounded-xl py-2.5 px-3 text-xs sm:text-sm text-ivory focus:outline-none focus:border-imdb/70">
+                  <option value="همه" ${state.archiveEra === 'همه' ? 'selected' : ''}>همه سال ها</option>
+                  <option value="2020s" ${state.archiveEra === '2020s' ? 'selected' : ''}>۲۰۲۰ به بعد</option>
+                  <option value="2010s" ${state.archiveEra === '2010s' ? 'selected' : ''}>۲۰۱۰ تا ۲۰۱۹</option>
+                  <option value="older" ${state.archiveEra === 'older' ? 'selected' : ''}>قبل از ۲۰۱۰</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-2">
+                <select id="archiveImdbSelect" class="w-full bg-cinema border border-white/[0.1] rounded-xl py-2.5 px-3 text-xs sm:text-sm text-ivory focus:outline-none focus:border-imdb/70">
+                  <option value="0" ${state.archiveMinImdb == 0 ? 'selected' : ''}>همه امتیازها</option>
+                  <option value="8.0" ${state.archiveMinImdb == 8.0 ? 'selected' : ''}>IMDb بالای ۸.۰</option>
+                  <option value="8.4" ${state.archiveMinImdb == 8.4 ? 'selected' : ''}>IMDb بالای ۸.۴</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-3">
+                <select id="archiveSortSelect" class="w-full bg-cinema border border-white/[0.1] rounded-xl py-2.5 px-3 text-xs sm:text-sm text-ivory focus:outline-none focus:border-imdb/70">
+                  <option value="imdb-desc" ${state.archiveSort === 'imdb-desc' ? 'selected' : ''}>بالاترین امتیاز IMDb</option>
+                  <option value="year-desc" ${state.archiveSort === 'year-desc' ? 'selected' : ''}>جدیدترین سال تولید</option>
+                  <option value="meta-desc" ${state.archiveSort === 'meta-desc' ? 'selected' : ''}>بالاترین متاکریتیک</option>
+                  <option value="title-asc" ${state.archiveSort === 'title-asc' ? 'selected' : ''}>مرتب سازی الفبایی</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- فیلتر ژانر -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/[0.08]">
+              <div class="flex flex-wrap gap-1.5">
+                ${genres.map(g => {
+                  const active = state.archiveGenre === g;
+                  return `
+                    <button
+                      type="button"
+                      data-genre="${g}"
+                      class="genre-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${active ? 'bg-imdb text-cinema' : 'bg-cinema border border-white/[0.08] text-silver hover:text-ivory'}"
+                    >${g}</button>
+                  `;
+                }).join('')}
+              </div>
+              <button type="button" id="archiveResetBtn" class="text-xs font-semibold text-crimson hover:underline">پاک کردن فیلترها</button>
+            </div>
+          </div>
+
+          <!-- خروجی نتایج -->
+          <div id="archiveResults"></div>
+        </div>
+      `;
+    }
+
+    function bindArchiveEvents() {
+      document.getElementById('archiveSearchInput').addEventListener('input', (e) => {
+        state.archiveQuery = e.target.value.trim();
+        renderArchiveResults();
+      });
+      document.getElementById('archiveEraSelect').addEventListener('change', (e) => {
+        state.archiveEra = e.target.value;
+        renderArchiveResults();
+      });
+      document.getElementById('archiveImdbSelect').addEventListener('change', (e) => {
+        state.archiveMinImdb = parseFloat(e.target.value) || 0;
+        renderArchiveResults();
+      });
+      document.getElementById('archiveSortSelect').addEventListener('change', (e) => {
+        state.archiveSort = e.target.value;
+        renderArchiveResults();
+      });
+      document.getElementById('viewGridBtn').addEventListener('click', () => {
+        state.archiveViewMode = 'grid';
+        renderCurrentRoute(false);
+      });
+      document.getElementById('viewListBtn').addEventListener('click', () => {
+        state.archiveViewMode = 'list';
+        renderCurrentRoute(false);
+      });
+      document.querySelectorAll('.genre-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.archiveGenre = btn.dataset.genre;
+          renderCurrentRoute(false);
+        });
+      });
+      document.getElementById('archiveResetBtn').addEventListener('click', () => {
+        state.archiveQuery = '';
+        state.archiveGenre = 'همه';
+        state.archiveEra = 'همه';
+        state.archiveMinImdb = 0;
+        state.archiveSort = 'imdb-desc';
+        renderCurrentRoute(false);
+      });
+
+      renderArchiveResults();
+    }
+
+    function renderArchiveResults() {
+      const q = state.archiveQuery.toLowerCase();
+      let list = MOVIES.filter(m => {
+        const d = getDirector(m.directorId);
+        const matchGenre = state.archiveGenre === 'همه' || m.genres.includes(state.archiveGenre);
+        const matchImdb = m.imdb >= state.archiveMinImdb;
+        const matchEra =
+          state.archiveEra === 'همه' ||
+          (state.archiveEra === '2020s' && m.year >= 2020) ||
+          (state.archiveEra === '2010s' && m.year >= 2010 && m.year <= 2019) ||
+          (state.archiveEra === 'older' && m.year < 2010);
+        const matchQ = !q ||
+          m.titleFa.toLowerCase().includes(q) ||
+          m.titleEn.toLowerCase().includes(q) ||
+          (d && (d.nameFa.toLowerCase().includes(q) || d.nameEn.toLowerCase().includes(q))) ||
+          m.cast.some(c => c.actor.toLowerCase().includes(q));
+        return matchGenre && matchImdb && matchEra && matchQ;
+      });
+
+      if (state.archiveSort === 'imdb-desc') list.sort((a, b) => b.imdb - a.imdb);
+      else if (state.archiveSort === 'year-desc') list.sort((a, b) => b.year - a.year);
+      else if (state.archiveSort === 'meta-desc') list.sort((a, b) => b.metascore - a.metascore);
+      else if (state.archiveSort === 'title-asc') list.sort((a, b) => a.titleFa.localeCompare(b.titleFa, 'fa'));
+
+      document.getElementById('archiveCount').textContent = `نمایش ${toFaNum(list.length)} اثر از ${toFaNum(MOVIES.length)} فیلم`;
+      const container = document.getElementById('archiveResults');
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-panel border border-white/[0.08] rounded-2xl py-16 px-4 text-center space-y-3">
+            <p class="text-sm text-silver">فیلمی با این فیلترها پیدا نشد.</p>
+            <button type="button" onclick="navigate('archive', null, { resetFilters: true })" class="text-xs font-bold text-imdb hover:underline">نمایش همه فیلم ها</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.archiveViewMode === 'list') {
+        container.innerHTML = `
+          <div class="space-y-3">
+            ${list.map(m => {
+              const d = getDirector(m.directorId);
+              return `
+                <article onclick="navigate('movie', '${m.id}')" class="cursor-pointer bg-panel border border-white/[0.08] hover:border-imdb/50 rounded-2xl p-4 flex flex-col sm:flex-row gap-4 transition-colors">
+                  <div class="w-20 h-[120px] rounded-xl overflow-hidden shrink-0 bg-card border border-white/10">
+                    <img src="${m.poster}" alt="${m.titleFa}" loading="lazy" class="w-full h-full object-cover" onerror="handlePosterError(this, '${m.id}')" />
+                  </div>
+                  <div class="flex-1 min-w-0 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h3 class="text-base sm:text-lg font-bold text-ivory">${m.titleFa}</h3>
+                        <p class="font-latin text-xs text-silver">${m.titleEn} • ${m.year} • ${m.duration}</p>
+                      </div>
+                      <span class="px-3 py-1 rounded-lg bg-imdb/15 border border-imdb/30 font-latin text-sm font-extrabold text-imdb">★ ${m.imdb.toFixed(1)}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-silver leading-relaxed line-clamp-2">${m.synopsis}</p>
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <span class="text-ivory/90 font-medium">کارگردان: ${d ? d.nameFa : ''}</span>
+                      <span class="text-white/20">•</span>
+                      ${m.genres.map(g => `<span class="px-2 py-0.5 rounded bg-card text-silver text-[11px]">${g}</span>`).join('')}
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            ${list.map(m => renderMovieCard(m)).join('')}
+          </div>
+        `;
+      }
+    }
+
+    /* ==========================================================================
+       ۸. صفحه اختصاصی فیلم (با بک دراپ سینمایی تمام عرض)
+       ========================================================================== */
+    function renderMovieDetailPage(movieId) {
+      const movie = getMovie(movieId) || MOVIES[0];
+      const director = getDirector(movie.directorId);
+      const saved = isSaved(movie.id);
+      const related = MOVIES.filter(m => m.id !== movie.id && (m.directorId === movie.directorId || m.genres.some(g => movie.genres.includes(g)))).slice(0, 4);
+
+      return `
+        <div class="page-animate">
+          <!-- هدر سینمایی با بک دراپ واید اسکرین -->
+          <section class="relative w-full overflow-hidden border-b border-white/[0.08]">
+            <div class="absolute inset-0 z-0">
+              <img src="${movie.backdrop}" alt="${movie.titleFa}" class="w-full h-full object-cover object-center" onerror="handleBackdropError(this, '${movie.id}')" />
+              <div class="absolute inset-0 detail-scrim"></div>
+            </div>
+
+            <div class="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 space-y-8">
+              <!-- مسیر صفحه -->
+              <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-white/75">
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="navigate('home')" class="hover:text-imdb">خانه</button>
+                  <span>/</span>
+                  <button type="button" onclick="navigate('archive')" class="hover:text-imdb">آرشیو فیلم ها</button>
+                  <span>/</span>
+                  <span class="text-white font-semibold">${movie.titleFa}</span>
+                </div>
+                <button type="button" onclick="navigate('archive')" class="px-3 py-1.5 rounded-lg bg-black/50 backdrop-blur-md border border-white/15 hover:border-imdb hover:text-imdb transition-colors">
+                  بازگشت به آرشیو
+                </button>
+              </div>
+
+              <!-- اطلاعات اصلی فیلم + پوستر -->
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+                <div class="lg:col-span-3 max-w-[260px] mx-auto lg:mx-0 w-full">
+                  <div class="aspect-[2/3] rounded-2xl overflow-hidden border border-white/20 shadow-2xl shadow-black/80 bg-panel">
+                    <img src="${movie.poster}" alt="${movie.titleFa}" class="w-full h-full object-cover" onerror="handlePosterError(this, '${movie.id}')" />
+                  </div>
+                </div>
+
+                <div class="lg:col-span-9 space-y-5">
+                  <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div>
+                      <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">${movie.titleFa}</h1>
+                      <p class="font-latin text-sm sm:text-lg text-white/75 mt-1.5">${movie.titleEn} (${movie.year})</p>
+                    </div>
+
+                    <!-- جعبه امتیاز IMDb و متاکریتیک -->
+                    <div class="flex items-center gap-3">
+                      <div class="bg-black/65 backdrop-blur-md border border-imdb/40 rounded-2xl px-4 py-2.5 flex items-center gap-2.5">
+                        <svg class="w-6 h-6 fill-imdb shrink-0" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.955a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 00-.364 1.118l1.287 3.955c.3.921-.755 1.688-1.54 1.118l-3.368-2.448a1 1 0 00-1.176 0l-3.368 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.955a1 1 0 00-.364-1.118L2.063 9.382c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.955z"/></svg>
+                        <div class="font-latin leading-tight">
+                          <div class="text-xl font-black text-imdb">${movie.imdb.toFixed(1)}<span class="text-xs font-normal text-silver">/10</span></div>
+                          <div class="text-[10px] text-silver">${movie.votes} رای در IMDb</div>
+                        </div>
+                      </div>
+                      <div class="bg-black/65 backdrop-blur-md border border-emerald-400/30 rounded-2xl px-3.5 py-2.5 text-center font-latin">
+                        <div class="text-lg font-black text-emerald-400">${movie.metascore}</div>
+                        <div class="text-[10px] text-silver">Metascore</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- مشخصات کلیدی -->
+                  <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                    <span class="px-3 py-1 rounded-lg bg-white/10 backdrop-blur-md text-white font-medium">${movie.duration}</span>
+                    <span class="px-3 py-1 rounded-lg bg-white/10 backdrop-blur-md text-white">${movie.country}</span>
+                    <span class="px-3 py-1 rounded-lg bg-white/10 backdrop-blur-md text-white">زبان: ${movie.language}</span>
+                    <span class="px-3 py-1 rounded-lg bg-white/10 backdrop-blur-md font-latin text-silver">رده سنی ${movie.ageRating}</span>
+                    ${movie.genres.map(g => `
+                      <button type="button" onclick="navigate('archive', null, { genre: '${g}' })" class="px-3 py-1 rounded-lg bg-imdb/20 border border-imdb/35 text-imdb font-semibold hover:bg-imdb hover:text-cinema transition-colors">${g}</button>
+                    `).join('')}
+                  </div>
+
+                  <!-- دکمه های اکشن -->
+                  <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <button type="button" onclick="toggleWatchlist('${movie.id}', event)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition-colors ${saved ? 'bg-imdb text-cinema' : 'bg-white text-cinema hover:bg-imdb'}">
+                      <svg class="w-4 h-4" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                      <span>${saved ? 'موجود در لیست تماشا' : 'افزودن به لیست تماشا'}</span>
+                    </button>
+                    <button type="button" onclick="copyMovieLink('${movie.id}')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm font-medium hover:bg-white/20 transition-colors">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                      <span>اشتراک گذاری</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- محتوای تکمیلی فیلم -->
+          <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+
+            <!-- خلاصه داستان + افتخارات + نکته سینمایی -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-8 space-y-6">
+                <div class="bg-panel border border-white/[0.08] rounded-2xl p-6 space-y-3">
+                  <h2 class="text-base font-bold text-imdb">خلاصه داستان</h2>
+                  <p class="text-sm sm:text-[15px] text-ivory/90 leading-loose">${movie.synopsis}</p>
+                </div>
+
+                <div class="bg-panel border border-white/[0.08] rounded-2xl p-6 space-y-4">
+                  <h2 class="text-base font-bold text-ivory border-b border-white/[0.08] pb-3">بازیگران اصلی</h2>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    ${movie.cast.map(c => `
+                      <div class="bg-card border border-white/[0.07] rounded-xl p-3.5 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-panel border border-white/10 flex items-center justify-center text-xs font-bold text-imdb shrink-0">
+                          ${c.actor.slice(0, 1)}
+                        </div>
+                        <div class="min-w-0">
+                          <div class="text-sm font-bold text-ivory truncate">${c.actor}</div>
+                          <div class="text-xs text-silver truncate">در نقش: ${c.role}</div>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- ستون کناری: کارگردان، عوامل و نکته سینمایی -->
+              <div class="lg:col-span-4 space-y-6">
+                <!-- کارت کارگردان -->
+                <div onclick="navigate('director', '${director.id}')" class="cursor-pointer bg-panel border border-white/[0.08] hover:border-imdb/50 rounded-2xl p-5 flex items-center justify-between gap-3 transition-colors">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-card border border-imdb/40 flex items-center justify-center font-latin font-black text-imdb shrink-0">
+                      ${director.initials}
+                    </div>
+                    <div>
+                      <span class="text-[11px] text-silver block">کارگردان فیلم</span>
+                      <div class="text-base font-bold text-ivory">${director.nameFa}</div>
+                      <span class="font-latin text-[11px] text-silver">${director.nameEn}</span>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold text-imdb shrink-0">پروفایل ←</span>
+                </div>
+
+                <!-- عوامل فنی -->
+                <div class="bg-panel border border-white/[0.08] rounded-2xl p-5 space-y-3">
+                  <h2 class="text-sm font-bold text-ivory border-b border-white/[0.08] pb-3">عوامل و سازندگان</h2>
+                  <dl class="divide-y divide-white/[0.06] text-xs sm:text-sm">
+                    <div class="py-2.5 flex justify-between gap-3"><dt class="text-silver">فیلمنامه نویس</dt><dd class="text-ivory font-medium text-left">${movie.writer}</dd></div>
+                    <div class="py-2.5 flex justify-between gap-3"><dt class="text-silver">فیلمبرداری</dt><dd class="text-ivory font-medium text-left">${movie.cinematography}</dd></div>
+                    <div class="py-2.5 flex justify-between gap-3"><dt class="text-silver">آهنگساز</dt><dd class="text-ivory font-medium text-left">${movie.music}</dd></div>
+                    <div class="py-2.5 flex justify-between gap-3"><dt class="text-silver">تدوین</dt><dd class="text-ivory font-medium text-left">${movie.editor}</dd></div>
+                  </dl>
+                </div>
+
+                <!-- افتخارات و نکته سینمایی -->
+                <div class="bg-gradient-to-br from-imdb/15 to-panel border border-imdb/30 rounded-2xl p-5 space-y-2.5">
+                  <div class="text-xs font-extrabold text-imdb">جوایز و افتخارات</div>
+                  <p class="text-xs sm:text-sm text-ivory/90 leading-relaxed">${movie.awards}</p>
+                </div>
+
+                <div class="bg-panel border border-white/[0.08] rounded-2xl p-5 space-y-2">
+                  <div class="text-xs font-bold text-ivory">نکته سینمایی (Trivia)</div>
+                  <p class="text-xs text-silver leading-relaxed">${movie.trivia}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- فیلم های مرتبط -->
+            <section class="space-y-5">
+              <h2 class="text-xl font-black text-ivory border-b border-white/[0.08] pb-3">فیلم های مرتبط</h2>
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+                ${related.map(m => renderMovieCard(m)).join('')}
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       ۹. صفحه لیست کارگردانان و صفحه اختصاصی کارگردان
+       ========================================================================== */
+    function renderDirectorsPage() {
+      return `
+        <div class="page-animate max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          <div class="border-b border-white/[0.08] pb-5">
+            <span class="text-xs font-bold text-imdb">بانک سازندگان</span>
+            <h1 class="text-2xl sm:text-3xl font-black text-ivory mt-1">کارگردانان</h1>
+            <p class="text-xs sm:text-sm text-silver mt-1">مشاهده بیوگرافی، افتخارات و فیلم شناسی کامل کارگردانان ثبت شده در آرشیو قاب</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${DIRECTORS.map(d => renderDirectorCard(d)).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDirectorDetailPage(directorId) {
+      const director = getDirector(directorId) || DIRECTORS[0];
+      const films = getDirectorMovies(director.id).sort((a, b) => b.year - a.year);
+      const topFilm = [...films].sort((a, b) => b.imdb - a.imdb)[0];
+      const avg = films.length ? (films.reduce((s, f) => s + f.imdb, 0) / films.length).toFixed(1) : '8.0';
+
+      return `
+        <div class="page-animate">
+          <section class="relative overflow-hidden border-b border-white/[0.08]" style="background: linear-gradient(135deg, ${director.accentFrom}, ${director.accentTo});">
+            ${topFilm ? `<img src="${topFilm.backdrop}" alt="${director.nameFa}" class="absolute inset-0 w-full h-full object-cover opacity-30" onerror="this.style.display='none'" />` : ''}
+            <div class="absolute inset-0 bg-gradient-to-t from-cinema via-cinema/80 to-cinema/45"></div>
+
+            <div class="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+              <div class="flex items-center justify-between text-xs text-white/75">
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="navigate('home')" class="hover:text-imdb">خانه</button>
+                  <span>/</span>
+                  <button type="button" onclick="navigate('directors')" class="hover:text-imdb">کارگردانان</button>
+                  <span>/</span>
+                  <span class="text-white font-semibold">${director.nameFa}</span>
+                </div>
+                <button type="button" onclick="navigate('directors')" class="hover:text-imdb">همه کارگردانان</button>
+              </div>
+
+              <div class="flex flex-col md:flex-row items-start md:items-center gap-6">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-panel border-2 border-imdb/50 flex items-center justify-center font-latin text-3xl font-black text-imdb shadow-2xl shrink-0">
+                  ${director.initials}
+                </div>
+                <div class="space-y-3 max-w-3xl">
+                  <div>
+                    <h1 class="text-3xl sm:text-4xl font-black text-white">${director.nameFa}</h1>
+                    <p class="font-latin text-sm text-white/75 mt-1">${director.nameEn} • ${director.nationality}</p>
+                  </div>
+                  <p class="text-sm sm:text-[15px] text-white/85 leading-relaxed">${director.bio}</p>
+                  <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-imdb/15 border border-imdb/30 text-xs text-imdb font-semibold">
+                    ${director.awards}
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 max-w-lg pt-2">
+                <div class="bg-panel/90 border border-white/10 rounded-xl p-3.5">
+                  <span class="text-[11px] text-silver block">آثار ثبت شده</span>
+                  <span class="text-lg font-extrabold text-white mt-0.5 block">${toFaNum(films.length)} فیلم</span>
+                </div>
+                <div class="bg-panel/90 border border-white/10 rounded-xl p-3.5">
+                  <span class="text-[11px] text-silver block">میانگین IMDb</span>
+                  <span class="font-latin text-lg font-extrabold text-imdb mt-0.5 block">★ ${avg}</span>
+                </div>
+                <div class="bg-panel/90 border border-white/10 rounded-xl p-3.5">
+                  <span class="text-[11px] text-silver block">دوره فعالیت</span>
+                  <span class="text-xs sm:text-sm font-bold text-white mt-1 block">${director.era}</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+            <h2 class="text-xl font-black text-ivory border-b border-white/[0.08] pb-3">فیلم شناسی در آرشیو قاب</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+              ${films.map(m => renderMovieCard(m)).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       ۱۰. صفحه فیلم های برتر و صفحه دسته بندی ژانرها
+       ========================================================================== */
+    function renderTopPage() {
+      const tabs = [
+        { key: 'همه', label: 'همه فیلم ها' },
+        { key: 'مارول', label: 'مارول و ابرقهرمانی' },
+        { key: 'علمی تخیلی', label: 'علمی تخیلی و حماسی' },
+        { key: 'درام', label: 'درام و اسکاری' }
+      ];
+
+      const list = MOVIES
+        .filter(m => state.topFilter === 'همه' || m.collection === state.topFilter)
+        .sort((a, b) => b.imdb - a.imdb);
+
+      return `
+        <div class="page-animate max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
+            <div>
+              <span class="text-xs font-bold text-imdb">رتبه بندی تخصصی</span>
+              <h1 class="text-2xl sm:text-3xl font-black text-ivory mt-1">فهرست فیلم های برتر</h1>
+              <p class="text-xs sm:text-sm text-silver mt-1">برترین آثار آرشیو قاب مرتب شده بر اساس امتیاز IMDb</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 bg-panel border border-white/[0.08] p-1 rounded-xl">
+              ${tabs.map(t => `
+                <button type="button" onclick="setTopTab('${t.key}')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${state.topFilter === t.key ? 'bg-imdb text-cinema' : 'text-silver hover:text-ivory'}">${t.label}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${list.map((m, idx) => {
+              const d = getDirector(m.directorId);
+              return `
+                <article onclick="navigate('movie', '${m.id}')" class="cursor-pointer bg-panel border border-white/[0.08] hover:border-imdb/50 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors">
+                  <div class="flex items-center gap-4 min-w-0">
+                    <span class="font-latin text-2xl font-black w-9 text-center shrink-0 ${idx < 3 ? 'text-imdb' : 'text-white/25'}">#${idx + 1}</span>
+                    <div class="w-14 h-[84px] rounded-xl overflow-hidden shrink-0 border border-white/10 bg-card">
+                      <img src="${m.poster}" alt="${m.titleFa}" loading="lazy" class="w-full h-full object-cover" onerror="handlePosterError(this, '${m.id}')" />
+                    </div>
+                    <div class="min-w-0 space-y-1">
+                      <h2 class="text-base sm:text-lg font-bold text-ivory truncate">${m.titleFa}</h2>
+                      <div class="font-latin text-xs text-silver">${m.titleEn} • ${m.year} • ${m.duration}</div>
+                      <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <span class="text-ivory/85 font-medium">${d ? d.nameFa : ''}</span>
+                        ${m.genres.slice(0, 2).map(g => `<span class="px-2 py-0.5 rounded bg-card text-silver text-[11px]">${g}</span>`).join('')}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between sm:justify-end gap-4 pr-12 sm:pr-0 shrink-0">
+                    <div class="text-left font-latin">
+                      <div class="text-xs text-emerald-400 font-bold">Metascore ${m.metascore}</div>
+                      <div class="text-[11px] text-silver">${m.votes} رای</div>
+                    </div>
+                    <div class="px-3.5 py-2 rounded-xl bg-imdb/15 border border-imdb/35 font-latin text-base font-black text-imdb">
+                      ★ ${m.imdb.toFixed(1)}
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setTopTab(key) {
+      state.topFilter = key;
+      renderCurrentRoute(false);
+    }
+
+    function renderGenresPage() {
+      const entries = Object.entries(GENRE_INFO);
+      return `
+        <div class="page-animate max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          <div class="border-b border-white/[0.08] pb-5">
+            <span class="text-xs font-bold text-imdb">کاوش موضوعی</span>
+            <h1 class="text-2xl sm:text-3xl font-black text-ivory mt-1">دسته بندی ژانرها</h1>
+            <p class="text-xs sm:text-sm text-silver mt-1">با انتخاب هر ژانر، فهرست کامل فیلم های آن دسته بندی در آرشیو باز می شود</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${entries.map(([genreName, info]) => {
+              const matched = MOVIES.filter(m => m.genres.includes(genreName));
+              return `
+                <article onclick="navigate('archive', null, { genre: '${genreName}' })" class="movie-card cursor-pointer relative rounded-2xl overflow-hidden border border-white/[0.1] min-h-[195px] flex flex-col justify-end p-6 bg-panel">
+                  <img src="${info.backdrop}" alt="${genreName}" loading="lazy" class="poster-img absolute inset-0 w-full h-full object-cover opacity-40" onerror="this.style.display='none'" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-cinema via-cinema/75 to-cinema/30"></div>
+                  <div class="relative z-10 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <h2 class="movie-title text-xl font-black text-white transition-colors">${genreName}</h2>
+                      <span class="px-2.5 py-1 rounded-lg bg-imdb text-cinema text-xs font-extrabold">${toFaNum(matched.length)} فیلم</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-white/80 leading-relaxed">${info.desc}</p>
+                    <div class="pt-2 text-[11px] text-silver truncate">
+                      آثار شاخص: ${matched.slice(0, 3).map(m => m.titleFa).join('، ')}
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       ۱۱. جستجوی لحظه ای هدر و منوی موبایل
+       ========================================================================== */
+    const headerSearchInput = document.getElementById('headerSearchInput');
+    const headerSearchDropdown = document.getElementById('headerSearchDropdown');
+
+    function hideHeaderDropdown() {
+      headerSearchDropdown.classList.add('hidden');
+    }
+
+    headerSearchInput.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) {
+        hideHeaderDropdown();
+        return;
+      }
+
+      const matchedMovies = MOVIES.filter(m =>
+        m.titleFa.toLowerCase().includes(q) ||
+        m.titleEn.toLowerCase().includes(q) ||
+        m.cast.some(c => c.actor.toLowerCase().includes(q))
+      ).slice(0, 4);
+
+      const matchedDirectors = DIRECTORS.filter(d =>
+        d.nameFa.toLowerCase().includes(q) || d.nameEn.toLowerCase().includes(q)
+      ).slice(0, 2);
+
+      if (matchedMovies.length === 0 && matchedDirectors.length === 0) {
+        headerSearchDropdown.innerHTML = `<div class="p-4 text-xs text-silver text-center">نتیجه ای برای «${e.target.value}» یافت نشد.</div>`;
+        headerSearchDropdown.classList.remove('hidden');
+        return;
+      }
+
+      let html = '';
+      if (matchedMovies.length) {
+        html += `<div class="px-3.5 py-1.5 text-[10px] font-bold text-silver bg-panel">فیلم ها</div>`;
+        html += matchedMovies.map(m => `
+          <button type="button" onclick="navigate('movie', '${m.id}'); headerSearchInput.value='';" class="w-full px-3.5 py-2.5 text-right hover:bg-panel flex items-center gap-3 transition-colors">
+            <img src="${m.poster}" alt="${m.titleFa}" class="w-8 h-11 rounded object-cover shrink-0 bg-cinema" onerror="this.style.display='none'" />
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold text-ivory truncate">${m.titleFa}</div>
+              <div class="font-latin text-[10px] text-silver truncate">${m.titleEn} (${m.year})</div>
+            </div>
+            <span class="font-latin text-xs font-bold text-imdb shrink-0">★ ${m.imdb.toFixed(1)}</span>
+          </button>
+        `).join('');
+      }
+      if (matchedDirectors.length) {
+        html += `<div class="px-3.5 py-1.5 text-[10px] font-bold text-silver bg-panel border-t border-white/[0.08]">کارگردانان</div>`;
+        html += matchedDirectors.map(d => `
+          <button type="button" onclick="navigate('director', '${d.id}'); headerSearchInput.value='';" class="w-full px-3.5 py-2.5 text-right hover:bg-panel flex items-center justify-between transition-colors">
+            <span class="text-xs font-bold text-ivory">${d.nameFa}</span>
+            <span class="text-[10px] text-imdb">کارگردان</span>
+          </button>
+        `).join('');
+      }
+
+      headerSearchDropdown.innerHTML = html;
+      headerSearchDropdown.classList.remove('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!document.getElementById('headerSearchBox').contains(e.target)) {
+        hideHeaderDropdown();
+      }
+    });
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const iconOpen = document.getElementById('iconOpen');
+    const iconClose = document.getElementById('iconClose');
+
+    function closeMobileDrawer() {
+      mobileDrawer.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const hidden = mobileDrawer.classList.contains('hidden');
+      if (hidden) {
+        mobileDrawer.classList.remove('hidden');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+      } else {
+        closeMobileDrawer();
+      }
+    });
+
+    /* ==========================================================================
+       ۱۲. راه اندازی اولیه
+       ========================================================================== */
+    function syncFromHash() {
+      const raw = window.location.hash.replace('#', '');
+      if (!raw) {
+        state.route = 'home';
+        state.param = null;
+      } else {
+        const [route, param] = raw.split('/');
+        state.route = route || 'home';
+        state.param = param || null;
+      }
+      updateWatchlistUI();
+      renderCurrentRoute(false);
+    }
+
+    window.addEventListener('popstate', syncFromHash);
+    window.addEventListener('DOMContentLoaded', syncFromHash);
+  </script>
+</body>
+</html>
